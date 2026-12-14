@@ -162,3 +162,12 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .cs-hero .proj{margin:22px 0 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .cs-hero h1{margin-top:8px}
 .cs-hero .subhead{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--ink);max-width:860px;margin:0 0 16px}
+.sec-sub{max-width:720px;color:var(--ink2);margin:8px 0 0}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.rcard .thumb{display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
+.rcard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rcard .body{padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rcard h3{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25;margin:0}
+.rcard p{margin:0;font-size:15px;color:var(--ink2)}
+.rcard .why{font-size:14px}
+.rcard .more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--accent);text-decoration:none}
