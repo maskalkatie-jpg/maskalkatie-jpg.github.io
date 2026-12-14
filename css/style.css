@@ -175,3 +175,13 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .sg h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .sg .skills{margin:0}
 #research .grid3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tl{margin-top:28px}
+.tl h4{margin:0 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tl h4 em{font-style:normal;text-transform:none;letter-spacing:0;color:var(--ink2);font-weight:500;margin-left:8px}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--accent)}
+.tl li{position:relative;padding:18px 16px 4px 0;display:flex;flex-direction:column;gap:4px}
+.tl li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg,#f7f5f0);border:2px solid var(--accent)}
+.tl .when{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.tl b{font-size:15px}
+.tl .what{font-size:14px;color:var(--ink2);line-height:1.45}
+@media(max-width:700px){.tl ol{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--accent);padding-left:16px}.tl li::before{left:-24px;top:20px}}
