@@ -174,3 +174,4 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .skillgroups{display:grid;gap:18px;margin-top:24px}
 .sg h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .sg .skills{margin:0}
+#research .grid3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
