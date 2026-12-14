@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DopCuff 3D model</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#ffffff 0%,#eef0f5 55%,#dfe3ec 100%);font-family:Inter,system-ui,sans-serif}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;letter-spacing:.06em;color:#7a8096;pointer-events:none;opacity:.9}
+body.rec .hint{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<div class="hint">Drag to rotate</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/addons/OrbitControls.js';
+import { RoundedBoxGeometry } from './vendor/addons/RoundedBoxGeometry.js';
+import { RoomEnvironment } from './vendor/addons/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const REC = params.has('rec');            // deterministic frames for video capture
+if (REC) document.body.classList.add('rec');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: REC });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = .55;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(4.9, 3.1, 6.9);
+
+// ---------- lighting ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc9cfdc, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(4, 8, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8;
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1); rim.position.set(-6, 3, -4); scene.add(rim);
+
+// ---------- textures (drawn, no external files) ----------
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8; return t;
+}
+// blue fabric with fine grain
+const fabric = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#2f86c4'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26000; i++) {
+    const v = Math.random();
+    g.fillStyle = v > .5 ? `rgba(255,255,255,${Math.random()*.08})` : `rgba(0,20,60,${Math.random()*.14})`;
+    g.fillRect(Math.random()*w, Math.random()*h, 1.6, 1.6);
+  }
+});
+fabric.wrapS = fabric.wrapT = THREE.RepeatWrapping; fabric.repeat.set(3, 1.5);
+const fabricBump = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { const c = 90 + Math.random()*90 | 0; g.fillStyle = `rgb(${c},${c},${c})`; g.fillRect(Math.random()*w, Math.random()*h, 1.5, 1.5); }
+}, false);
+fabricBump.wrapS = fabricBump.wrapT = THREE.RepeatWrapping; fabricBump.repeat.set(6, 3);
+
+// LCD with seven-segment "121"
+const lcd = canvasTex(512, 300, (g, w, h) => {
+  const grd = g.createLinearGradient(0, 0, w, h); grd.addColorStop(0, '#eef6e6'); grd.addColorStop(1, '#dcebd3');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(40,190,95,.95)'; g.strokeStyle = 'rgba(30,150,80,.6)';
+  const seg = (x, y, horiz, len = 70, th = 26) => {
+    g.beginPath();
+    if (horiz) { g.moveTo(x, y); g.lineTo(x+th/2, y-th/2); g.lineTo(x+len-th/2, y-th/2); g.lineTo(x+len, y); g.lineTo(x+len-th/2, y+th/2); g.lineTo(x+th/2, y+th/2); }
+    else { g.moveTo(x, y); g.lineTo(x-th/2, y+th/2); g.lineTo(x-th/2, y+len-th/2); g.lineTo(x, y+len); g.lineTo(x+th/2, y+len-th/2); g.lineTo(x+th/2, y+th/2); }
+    g.closePath(); g.fill();
+  };
+  const digit = (ox, d) => {
+    const L = 92, top = 52; // segments a..g
+    const on = { '1': 'bc', '2': 'abged' }[d];
+    if (on.includes('a')) seg(ox, top, true, L);
+    if (on.includes('b')) seg(ox+L, top, false, L);
+    if (on.includes('c')) seg(ox+L, top+L, false, L);
+    if (on.includes('d')) seg(ox, top+2*L, true, L);
+    if (on.includes('e')) seg(ox, top+L, false, L);
+    if (on.includes('g')) seg(ox, top+L, true, L);
+  };
+  g.save(); g.transform(1, 0, -0.12, 1, 20, 0);
+  digit(40, '1'); digit(185, '2'); digit(330, '1');
+  g.restore();
+});
+
+// speaker grille (dots)
+const grille = canvasTex(256, 256, (g, w, h) => {
+  const r = w/2; const grd = g.createRadialGradient(r*.8, r*.7, 5, r, r, r);
+  grd.addColorStop(0, '#d9dce2'); grd.addColorStop(1, '#8c929c');
+  g.fillStyle = grd; g.beginPath(); g.arc(r, r, r, 0, Math.PI*2); g.fill();
+  g.fillStyle = '#2b2f36';
+  for (let y = 10; y < h; y += 13) for (let x = 10; x < w; x += 13) {
+    const dx = x - r, dy = y - r; if (dx*dx + dy*dy < (r-12)**2) { g.beginPath(); g.arc(x, y, 3.6, 0, Math.PI*2); g.fill(); }
+  }
+});
+
+// ---------- materials ----------
+const M = {
+  shell: new THREE.MeshPhysicalMaterial({ color: 0x15171c, roughness: .35, metalness: .1, clearcoat: .6, clearcoatRoughness: .3 }),
+  fabric: new THREE.MeshStandardMaterial({ map: fabric, bumpMap: fabricBump, bumpScale: .6, roughness: .95, side: THREE.DoubleSide }),
+  rimBlack: new THREE.MeshStandardMaterial({ color: 0x111318, roughness: .45 }),
+  lcd: new THREE.MeshStandardMaterial({ map: lcd, roughness: .25, emissive: 0x9ad28f, emissiveIntensity: .08 }),
+  button: new THREE.MeshPhysicalMaterial({ color: 0x1e88e5, roughness: .25, clearcoat: 1 }),
+  grille: new THREE.MeshStandardMaterial({ map: grille, roughness: .45, metalness: .6 }),
+  cable: new THREE.MeshStandardMaterial({ color: 0x6e7177, roughness: .55 }),
+  steel: new THREE.MeshPhysicalMaterial({ color: 0xe9ecef, metalness: 1, roughness: .18 }),
+  band: new THREE.MeshStandardMaterial({ color: 0x2f86c4, roughness: .8, side: THREE.DoubleSide }),
+};
+
+const device = new THREE.Group(); scene.add(device);
+
+// ---------- cuff (open cylinder, axis along X) ----------
+const CUFF_R = 1.05, CUFF_W = 1.55, GAP = 0.32; // gap = opening angle (radians) at the bottom-back
+const cuff = new THREE.Group(); device.add(cuff);
+const theta = Math.PI*2 - GAP, start = (-Math.PI/2 - .55) + GAP/2; // opening at the bottom-back
+const outer = new THREE.Mesh(new THREE.CylinderGeometry(CUFF_R, CUFF_R, CUFF_W, 96, 1, true, start, theta), M.fabric);
+outer.rotation.z = Math.PI/2; outer.castShadow = outer.receiveShadow = true; cuff.add(outer);
+const inner = new THREE.Mesh(new THREE.CylinderGeometry(CUFF_R-.04, CUFF_R-.04, CUFF_W, 96, 1, true, start, theta),
+  new THREE.MeshStandardMaterial({ map: fabric, color: 0x9fb8cc, roughness: 1, side: THREE.BackSide }));
+inner.rotation.z = Math.PI/2; cuff.add(inner);
+// black binding along both edges and the two open ends (same angles as the cylinder)
+const arcPts = (x, r) => { const pts = []; for (let i = 0; i <= 120; i++) { const t = start + theta*i/120; pts.push(new THREE.Vector3(x, r*Math.sin(t), r*Math.cos(t))); } return pts; };
+for (const s of [-1, 1]) {
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts(s*CUFF_W/2, CUFF_R-.02)), 200, .045, 12), M.rimBlack);
+  tube.castShadow = true; cuff.add(tube);
+}
+for (const t of [start, start + theta]) {
+  const a = new THREE.Vector3(-CUFF_W/2, (CUFF_R-.02)*Math.sin(t), (CUFF_R-.02)*Math.cos(t)), b = a.clone(); b.x = CUFF_W/2;
+  cuff.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 4, .045, 10), M.rimBlack));
+}
+
+// ---------- head unit on top of cuff ----------
+const head = new THREE.Group(); head.position.set(0, CUFF_R + .14, 0); device.add(head);
+const HW = 1.85, HD = 1.75, HH = .34;
+const body = new THREE.Mesh(new RoundedBoxGeometry(HW, HH, HD, 5, .09), M.shell);
+body.castShadow = true; head.add(body);
+// face is the top (+Y). LCD on the back half, buttons + grille on the front half
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .82), M.lcd);
+screen.rotation.x = -Math.PI/2; screen.position.set(-.02, HH/2 + .002, -.38); head.add(screen);
+for (let i = 0; i < 3; i++) {
+  const b = new THREE.Mesh(new THREE.SphereGeometry(.13, 32, 16), M.button);
+  b.scale.set(1, .32, .62); b.position.set(.22 + i*.3, HH/2 + .01, .2); head.add(b);
+}
+const g = new THREE.Mesh(new THREE.SphereGeometry(.3, 48, 24, 0, Math.PI*2, 0, Math.PI*.32), M.grille);
+g.scale.set(1, .5, 1); g.position.set(-.34, HH/2 - .06, .48); head.add(g);
+// small status light on the front edge
+const led = new THREE.Mesh(new THREE.CircleGeometry(.035, 24), new THREE.MeshStandardMaterial({ color: 0x0b0c0f }));
+led.position.set(0, -.02, HD/2 + .001); head.add(led);
+
+// ---------- cable + finger/arterial ring ----------
+const exit = new THREE.Vector3(-.45, CUFF_R + .02, .7);
+const curve = new THREE.CatmullRomCurve3([
+  exit, new THREE.Vector3(-.75, .95, 1.25), new THREE.Vector3(-1.1, .25, 1.55),
+  new THREE.Vector3(-1.35, -.35, 1.95), new THREE.Vector3(-1.75, -.62, 2.45),
+]);
+const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, .035, 12), M.cable);
+cable.castShadow = true; device.add(cable);
+const ring = new THREE.Group(); ring.position.set(-2.05, -.62, 2.95); ring.rotation.set(0, .5, 0); device.add(ring);
+const RR = .42, RW = .34;
+const bandTop = new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, RW, 64, 1, true, 0, Math.PI), M.steel);
+const bandBot = new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, RW, 64, 1, true, Math.PI, Math.PI), M.band);
+for (const m of [bandTop, bandBot]) { m.rotation.x = Math.PI/2; m.rotation.z = Math.PI/2; m.castShadow = true; ring.add(m); }
+bandTop.rotation.y = Math.PI/2; bandBot.rotation.y = Math.PI/2;
+
+// center the whole device
+device.position.y = -.1;
+const box = new THREE.Box3().setFromObject(device); const ctr = box.getCenter(new THREE.Vector3());
+device.position.sub(new THREE.Vector3(ctr.x, 0, ctr.z));
+
+// ground shadow
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .16 }));
+ground.rotation.x = -Math.PI/2; ground.position.y = box.min.y - .12; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- controls & loop ----------
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
+controls.target.set(0, .25, 0);
+controls.minPolarAngle = .35; controls.maxPolarAngle = 1.45;
+controls.autoRotate = !REC; controls.autoRotateSpeed = 1.2;
+
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.fov = w / h < 1 ? 44 : 32; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) controls.autoRotate = false;
+
+// recording API: window.setFrame(t in [0,1)) rotates the camera a full turn
+const R0 = Math.hypot(camera.position.x, camera.position.z), Y0 = camera.position.y, A0 = Math.atan2(camera.position.z, camera.position.x);
+window.setFrame = (t) => {
+  const a = A0 + t * Math.PI * 2;
+  camera.position.set(Math.cos(a) * R0, Y0, Math.sin(a) * R0);
+  camera.lookAt(controls.target); renderer.render(scene, camera);
+};
+if (!REC) renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+else window.setFrame(0);
+window.ready = true;
+</script>
+</body></html>
