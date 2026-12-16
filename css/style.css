@@ -292,3 +292,9 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .tier h4 span{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
 .tier ul{margin:0;padding-left:18px}.tier li{font-size:14px;color:var(--ink2);margin-bottom:8px}
 @media(max-width:800px){.tiers{grid-template-columns:1fr}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.ba>div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;border-top:4px solid #b9b6d6}
+.ba .a{border-top-color:#3c9a6b}
+.ba h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ba p{margin:0;font-size:16px;color:var(--ink)}
+@media(max-width:700px){.ba{grid-template-columns:1fr}}
