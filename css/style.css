@@ -298,3 +298,27 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .ba h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .ba p{margin:0;font-size:16px;color:var(--ink)}
 @media(max-width:700px){.ba{grid-template-columns:1fr}}
+/* industry pages: role-and-impact layout */
+.indpage .ind-hero{border-bottom:none}
+.rolecard{display:grid;grid-template-columns:1.4fr 1.2fr 1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:28px 0 18px;overflow:hidden}
+.rolecard>div{padding:18px 22px;border-right:1px solid var(--line)}.rolecard>div:last-child{border-right:none}
+.rolecard dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.rolecard dd{margin:0;font-size:16px;color:var(--ink)}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;background:var(--accent);border-radius:18px;padding:28px 30px;color:#fff}
+.impact b{display:block;font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.1}
+.impact span{display:block;font-size:14px;color:#dcd8f5;margin-top:6px}
+.indpage section{margin:64px 0}
+.indpage section h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 18px}
+.ind-ctx{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.ind-ctx p{color:var(--ink2);font-size:17px}
+.ind-ctx figure{margin:0}.ind-ctx img{width:100%;border-radius:14px;border:1px solid var(--line)}
+.ind-ctx figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.win{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:16px}
+.win h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 14px}
+.car{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.car h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.car p{margin:0;font-size:15px;color:var(--ink2)}
+.car .res{border-left:3px solid #3c9a6b;padding-left:16px}.car .res p{color:var(--ink);font-weight:600}
+.ind-foot{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ind-foot ul{margin:0;padding-left:20px}.ind-foot li{color:var(--ink2);margin-bottom:10px}
+@media(max-width:800px){.rolecard,.impact,.ind-ctx,.car,.ind-foot{grid-template-columns:1fr}.rolecard>div{border-right:none;border-bottom:1px solid var(--line)}}
