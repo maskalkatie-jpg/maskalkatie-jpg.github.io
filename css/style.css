@@ -237,3 +237,4 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .navvid video{width:100%;display:block;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(27,27,47,.06),0 12px 30px -18px rgba(27,27,47,.35)}
 .navvid figcaption b{color:var(--ink)}
 .navvid figcaption .btn{display:table;margin-top:12px;padding:9px 18px;font-size:14px;color:#fff}
+@media (min-width:760px){#research .grid3{grid-template-columns:repeat(2,1fr)}}
