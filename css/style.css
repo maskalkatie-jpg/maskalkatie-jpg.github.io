@@ -285,3 +285,10 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .hb i{display:block;height:14px;border-radius:7px;background:var(--accent)}
 .hb b{color:var(--ink);font-size:14px}
 @media(max-width:600px){.hb{grid-template-columns:130px 1fr 26px;font-size:13px}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.tier{background:#fff;border-radius:16px;padding:18px 18px 8px;border-top:5px solid var(--accent)}
+.tier.t1{border-top-color:#3c9a6b}.tier.t3{border-top-color:#b9b6d6}
+.tier h4{margin:0 0 10px;font-size:16px;color:var(--ink)}
+.tier h4 span{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.tier ul{margin:0;padding-left:18px}.tier li{font-size:14px;color:var(--ink2);margin-bottom:8px}
+@media(max-width:800px){.tiers{grid-template-columns:1fr}}
