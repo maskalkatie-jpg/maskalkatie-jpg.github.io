@@ -322,3 +322,4 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .ind-foot{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .ind-foot ul{margin:0;padding-left:20px}.ind-foot li{color:var(--ink2);margin-bottom:10px}
 @media(max-width:800px){.rolecard,.impact,.ind-ctx,.car,.ind-foot{grid-template-columns:1fr}.rolecard>div{border-right:none;border-bottom:1px solid var(--line)}}
+.tiers.two{grid-template-columns:1fr 1fr}@media(max-width:800px){.tiers.two{grid-template-columns:1fr}}
