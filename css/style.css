@@ -279,3 +279,9 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 @media(max-width:1000px){.jcards li{display:block;grid-row:auto}.jcards li>*{display:block}}
 .jsteps{grid-template-columns:repeat(6,1fr)}
 .jsteps{margin-bottom:14px}
+.hbars{background:#fff;border-radius:16px;padding:20px 22px;margin:20px 0}
+.hbars h4{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hb{display:grid;grid-template-columns:200px 1fr 32px;align-items:center;gap:12px;margin:8px 0;font-size:14px;color:var(--ink2)}
+.hb i{display:block;height:14px;border-radius:7px;background:var(--accent)}
+.hb b{color:var(--ink);font-size:14px}
+@media(max-width:600px){.hb{grid-template-columns:130px 1fr 26px;font-size:13px}}
