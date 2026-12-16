@@ -265,3 +265,17 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 /* project timeline: one row on wide screens, vertical list below 900px */
 .tl ol{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 @media(max-width:900px){.tl ol{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;border-top:0;border-left:2px solid var(--accent);padding-left:16px;margin-left:6px}.tl li{padding:8px 0 14px}.tl li::before{left:-24px;top:12px}}
+/* journey v2: script-drawn line through dot centers, aligned card rows */
+.jcurve{left:0;top:0;right:auto;width:100%;height:100%;pointer-events:none;overflow:visible}
+.jsteps{height:130px;margin-top:22px}
+.jdot::after{content:none}
+.jdot i{position:absolute;left:50%;top:calc(var(--y) * 1%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft);z-index:1}
+.jsteps .jdot{height:100%}
+@supports (grid-template-rows:subgrid){
+.jcards{grid-template-rows:repeat(5,auto);row-gap:0}
+.jcards li{display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:0;align-content:start}
+.jcards li>*{margin-bottom:6px}
+.jcards .jl{margin-top:6px}}
+@media(max-width:1000px){.jcards li{display:block;grid-row:auto}.jcards li>*{display:block}}
+.jsteps{grid-template-columns:repeat(6,1fr)}
+.jsteps{margin-bottom:14px}
