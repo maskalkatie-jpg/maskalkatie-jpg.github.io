@@ -238,3 +238,4 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 .navvid figcaption b{color:var(--ink)}
 .navvid figcaption .btn{display:table;margin-top:12px;padding:9px 18px;font-size:14px;color:#fff}
 @media (min-width:760px){#research .grid3{grid-template-columns:repeat(2,1fr)}}
+.card .thumb img.cover{width:100%;height:100%;object-fit:cover;object-position:left bottom}
