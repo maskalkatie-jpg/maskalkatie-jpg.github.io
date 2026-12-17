@@ -46,15 +46,22 @@
   .hero--statement .hero__in { min-height: 0; height: auto; padding-block: clamp(72px, 10vw, 140px) clamp(56px, 7vw, 104px); }
   .hero--statement h1 { font-size: clamp(44px, 6.4vw, 96px); line-height: 1.04; max-width: 16ch; letter-spacing: -0.015em; }
   .hero--statement .hero__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 44ch; }
+  #work { height: auto; min-height: 0; }
+  #work .group + .grid { margin-top: var(--s-6, 24px); }
+  #work .card.feature { background: var(--p-surface); border-radius: 16px; padding: clamp(24px, 3vw, 44px); }
+  .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; background: var(--p-surface); padding: clamp(20px, 3vw, 40px); margin-bottom: var(--s-6, 24px); }
+  .feature__text { display: flex; flex-direction: column; gap: 12px; }
+  .feature__links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .feature__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .feature__img img { width: 100%; height: clamp(260px, 30vw, 440px); object-fit: contain; display: block; }
+  @media (max-width: 819px) { .feature { grid-template-columns: 1fr; } }
   #work .panel { --p-h: 286px; }
   #research .panel { --p-h: 160px; }
   #critiques .panel { --p-h: 220px; }
   @media (max-width: 639px) { #critiques .grid.fill { flex: none; } #critiques .grid.fill > .frame--fill { flex: none; height: 500px; } }
   @media (max-width: 639px) { #work .panel { --p-h: 116px; } #research .panel { --p-h: 222px; } }
   @media (min-width: 640px) and (max-width: 1199px) and (orientation: landscape) { #more, #critiques, #research { --h: 2; } #work .panel { --p-h: 160px; } #research .panel { --p-h: 560px; } }
-  @media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) { #featured .frame { aspect-ratio: auto; height: 500px; } }
-  #featured .frame { aspect-ratio: 628 / 700; background: var(--p-surface); }
-  #featured .frame__img, #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .frame__img { object-fit: contain; }
+  #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .frame__img { object-fit: contain; }
   #work .panel, #research .panel, #critiques .frame, #more .frame { background: var(--p-surface); }
   .card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
@@ -117,27 +124,20 @@
     </div>
   </section>
 
-  <section class="section" id="featured" aria-labelledby="featured-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-6">
-          <h2 id="featured-h">AI Product Development</h2>
-          <p class="t-lead">Beyond the Diagnosis: Beary, an AI companion for people newly diagnosed with bipolar disorder.</p>
-          <p class="muted">Fall 2026 · AI product concept · Team of 3</p>
-          <p>Live prototype, Gen AI, safety testing and a business model. <a class="link" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></p>
-          <p><a class="link" href="work/beyond-the-diagnosis.html">Read case study</a></p>
-        </div>
-        <div class="frame frame--split frame--photo span-6 start-7">
-          <img class="frame__img" src="img/home/btd-phones.jpg" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy" data-source="client" data-subject="Beary app screens">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2" id="work" aria-labelledby="cases-h">
+  <section class="section" id="work" aria-labelledby="cases-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
+        <article class="card card--open feature">
+          <div class="feature__text">
+            <h3><a href="work/beyond-the-diagnosis.html">AI Product Development</a></h3>
+            <p class="t-lead">Beyond the Diagnosis: Beary, an AI companion for people newly diagnosed with bipolar disorder.</p>
+            <p>Live prototype, Gen AI, safety testing and a business model.</p>
+            <p class="t-small muted">Fall 2026 · AI product concept · Team of 3</p>
+            <p class="feature__links"><a class="link" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a><a class="link" href="work/beyond-the-diagnosis.html">Read case study</a></p>
+          </div>
+          <div class="feature__img"><img src="img/home/btd-phones.jpg" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"></div>
+        </article>
         <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a href="work/red-cross.html">Quantitative UX Research</a></h3>
@@ -244,7 +244,7 @@
           <p class="footer__lede">Product management, human factors and UX research.</p>
         </div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#industry">Industry</a></li><li><a href="#work">Case studies</a></li><li><a href="#more">More projects</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="#research">Reviews</a></li><li><a href="#critiques">Critiques</a></li><li><a href="#featured">Beary</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="#research">Reviews</a></li><li><a href="#critiques">Critiques</a></li><li><a href="work/beyond-the-diagnosis.html">Beary</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">About me</a></li><li><a href="https://www.linkedin.com/in/katie-maskal-618102150/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:maskal.katie@gmail.com">Email</a></li></ul></div>
       </div>
