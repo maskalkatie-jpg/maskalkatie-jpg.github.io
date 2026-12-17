@@ -55,11 +55,20 @@
   .feature__links a { display: inline-flex; align-items: center; min-height: 44px; }
   .feature__img img { width: 100%; height: clamp(260px, 30vw, 440px); object-fit: contain; display: block; }
   @media (max-width: 819px) { .feature { grid-template-columns: 1fr; } }
+  .pills { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { font-size: 14px; line-height: 1; padding: 8px 14px; border-radius: 999px; background: var(--p-bg); border: 1px solid #c9d2b8; color: var(--p-ink); }
+  #work .grid > .card .pills li { background: var(--p-surface); border-color: transparent; }
+  #work .grid > .card { display: flex; flex-direction: column; gap: 10px; }
+  #work .grid > .card h3, #work .grid > .card .pills { margin: 0; }
+  #work .grid { row-gap: 56px; }
+  #work .grid > .card > .panel { margin: 0; }
+  #work .grid > .card > h3 a { min-height: 0; }
+  .feature h3 { font-size: clamp(28px, 3vw, 40px); }
   #work .panel { --p-h: 286px; }
   #research .panel { --p-h: 160px; }
   #critiques .panel { --p-h: 220px; }
   @media (max-width: 639px) { #critiques .grid.fill { flex: none; } #critiques .grid.fill > .frame--fill { flex: none; height: 500px; } }
-  @media (max-width: 639px) { #work .panel { --p-h: 116px; } #research .panel { --p-h: 222px; } }
+  @media (max-width: 639px) { #work .panel { --p-h: 180px; } #research .panel { --p-h: 222px; } }
   @media (min-width: 640px) and (max-width: 1199px) and (orientation: landscape) { #more, #critiques, #research { --h: 2; } #work .panel { --p-h: 160px; } #research .panel { --p-h: 560px; } }
   #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .frame__img { object-fit: contain; }
   #work .panel, #research .panel, #critiques .frame, #more .frame { background: var(--p-surface); }
@@ -126,44 +135,35 @@
 
   <section class="section" id="work" aria-labelledby="cases-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
-        <article class="card card--open feature">
-          <div class="feature__text">
-            <h3><a href="work/beyond-the-diagnosis.html">AI Product Development</a></h3>
-            <p class="t-lead">Beyond the Diagnosis: Beary, an AI companion for people newly diagnosed with bipolar disorder.</p>
-            <p>Live prototype, Gen AI, safety testing and a business model.</p>
-            <p class="feature__links"><a class="link" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a><a class="link" href="work/beyond-the-diagnosis.html">Read case study</a></p>
-          </div>
-          <div class="feature__img"><img src="img/home/btd-phones.jpg" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"></div>
-        </article>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3><a href="work/red-cross.html">Quantitative UX Research</a></h3>
-            <p>Card sort, then a 51-person tree test. The evidence pointed to targeted label and path fixes instead of a costly full redesign.</p>
-            <p class="t-small muted">American Red Cross · Navigation study</p>
-            <div class="panel"><img class="frame__img" src="img/home/rc-scorecard.jpg" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"></div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="work/dopcuff.html">Product Discovery &amp; Lean UX</a></h3>
-            <p>A blood pressure monitor for LVAD heart-pump patients that I co-founded: clinician discovery, market sizing, a 510(k) plan and a provisional patent, then revisited with Lean UX.</p>
-            <p class="t-small muted">DopCuff · Medical device startup</p>
-            <div class="panel"><img class="frame__img" src="img/home/dopcuff-3d-poster.jpg" alt="The DopCuff blood pressure cuff with its monitor" loading="lazy"></div>
-          </article>
+      <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
+      <article class="card card--open feature">
+        <div class="feature__text">
+          <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
+          <p class="feature__links"><a class="link" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a><a class="link" href="work/beyond-the-diagnosis.html">Read case study</a></p>
+          <ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul>
         </div>
-      </div>
+        <div class="feature__img"><img src="img/home/btd-phones.jpg" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"></div>
+      </article>
       <div class="grid">
-        <article class="card card--row card--open span-6">
-            <h3><a href="work/adella.html">Usability Testing &amp; Roadmapping</a></h3>
-            <p>A moderated study with expert listeners, turned into a severity-ranked roadmap, including evidence to skip social features.</p>
-            <p class="t-small muted">Adella · The Cleveland Orchestra</p>
-            <div class="panel"><img class="frame__img" src="img/home/ad-roadmap.jpg" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"></div>
+          <article class="card card--row card--open span-6">
+            <h3><a href="work/red-cross.html">American Red Cross</a></h3>
+            <div class="panel"><img class="frame__img" src="img/home/rc-scorecard.jpg" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Quantitative UX Research</li></ul>
           </article>
-        <article class="card card--row card--open span-6">
-            <h3><a href="work/gym-master.html">Mixed-Methods UX Research</a></h3>
-            <p>A solo study across two member segments that found the booking friction costing a local gym engagement.</p>
-            <p class="t-small muted">Gym Master · Gym booking app</p>
+          <article class="card card--row card--open span-6">
+            <h3><a href="work/dopcuff.html">DopCuff</a></h3>
+            <div class="panel"><img class="frame__img" src="img/home/dopcuff-3d-poster.jpg" alt="The DopCuff blood pressure cuff with its monitor" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Product Discovery</li><li>Lean UX</li></ul>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><a href="work/adella.html">Adella</a></h3>
+            <div class="panel"><img class="frame__img" src="img/home/ad-roadmap.jpg" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Usability Testing</li><li>Roadmapping</li></ul>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><a href="work/gym-master.html">Gym Master</a></h3>
             <div class="panel"><img class="frame__img" src="img/home/gm-segments.jpg" alt="Two member types side by side, with what each can see in the app" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Mixed-Methods UX Research</li></ul>
           </article>
       </div>
     </div>
