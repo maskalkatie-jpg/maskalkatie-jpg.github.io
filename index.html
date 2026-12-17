@@ -58,20 +58,27 @@
   .pills { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .pills li { font-size: 14px; line-height: 1; padding: 8px 14px; border-radius: 999px; background: var(--p-bg); border: 1px solid #c9d2b8; color: var(--p-ink); }
   #work .grid > .card .pills li { background: var(--p-surface); border-color: transparent; }
+  #more .grid > .card .pills li { background: var(--p-surface); border-color: transparent; }
   #work .grid > .card { display: flex; flex-direction: column; gap: 10px; }
+  #more .grid > .card { display: flex; flex-direction: column; gap: 10px; }
   #work .grid > .card h3, #work .grid > .card .pills { margin: 0; }
+  #more .grid > .card h3, #more .grid > .card .pills { margin: 0; }
   #work .grid { row-gap: 56px; }
   #work .grid > .card > .panel { margin: 0; }
+  #more .grid > .card > .panel { margin: 0; }
   #work .grid > .card > h3 a { min-height: 0; }
+  #more .grid > .card > h3 a { min-height: 0; }
   .feature h3 { font-size: clamp(28px, 3vw, 40px); }
   #work .panel { --p-h: 286px; }
+  #more .panel { --p-h: 240px; }
+  #more { height: auto; min-height: 0; }
   #research .panel { --p-h: 160px; }
   #critiques .panel { --p-h: 220px; }
   @media (max-width: 639px) { #critiques .grid.fill { flex: none; } #critiques .grid.fill > .frame--fill { flex: none; height: 500px; } }
-  @media (max-width: 639px) { #work .panel { --p-h: 180px; } #research .panel { --p-h: 222px; } }
-  @media (min-width: 640px) and (max-width: 1199px) and (orientation: landscape) { #more, #critiques, #research { --h: 2; } #work .panel { --p-h: 160px; } #research .panel { --p-h: 560px; } }
-  #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .frame__img { object-fit: contain; }
-  #work .panel, #research .panel, #critiques .frame, #more .frame { background: var(--p-surface); }
+  @media (max-width: 639px) { #work .panel, #more .panel { --p-h: 180px; } #research .panel { --p-h: 222px; } }
+  @media (min-width: 640px) and (max-width: 1199px) and (orientation: landscape) { #critiques, #research { --h: 2; } #work .panel { --p-h: 160px; } #research .panel { --p-h: 560px; } }
+  #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .panel .frame__img { object-fit: contain; }
+  #work .panel, #research .panel, #critiques .frame, #more .panel { background: var(--p-surface); }
   .card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
 </head>
@@ -169,19 +176,25 @@
     </div>
   </section>
 
-  <section class="section" id="more" style="--hm: 2" aria-labelledby="more-h">
+  <section class="section" id="more" aria-labelledby="more-h">
     <div class="wrap">
       <div class="section-head"><h2 id="more-h">More projects</h2><p>Prioritization, expert review and a nonprofit website.</p></div>
-      <div class="grid grid--top fill" data-peek>
-        <ul class="rows span-5">
-          <li data-peek-to="bs" tabindex="0"><span class="rows__name"><a href="work/bentleysafe.html">Feature Prioritization</a></span><p>Raising retention of a campus safety app with Kano-prioritized features.</p><span class="rows__value">BentleySafe · Campus safety app</span></li>
-<li data-peek-to="rs" tabindex="0"><span class="rows__name"><a href="work/raysecur.html">Heuristic Evaluation</a></span><p>An expert review of a mail-screening scanner used by mailroom staff and officers, with 44 prioritized fixes.</p><span class="rows__value">RaySecur · Mail-screening system</span></li>
-<li data-peek-to="bb" tabindex="0"><span class="rows__name"><a href="work/beantown.html">UX Design &amp; Prototyping</a></span><p>One nonprofit site, two audiences: funders and donors.</p><span class="rows__value">Beantown Baby Diaper Bank · Nonprofit website</span></li>
-
-        </ul>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="bs" src="img/home/bs-thumb.jpg" alt="Features sorted into build now and later"><img class="frame__img" data-peek-for="rs" src="img/home/rs-thumb.jpg" alt="Before and after fixes for the scanner screens" hidden><img class="frame__img" data-peek-for="bb" src="img/home/bb-thumb.jpg" alt="Two audiences, grant funders and community donors, on one site" hidden>
-        </div>
+      <div class="grid">
+          <article class="card card--row card--open span-4">
+            <h3><a href="work/bentleysafe.html">BentleySafe</a></h3>
+            <div class="panel"><img class="frame__img" src="img/home/bs-thumb.jpg" alt="Features sorted into build now and later" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Feature Prioritization</li></ul>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3><a href="work/raysecur.html">RaySecur</a></h3>
+            <div class="panel"><img class="frame__img" src="img/home/rs-thumb.jpg" alt="Before and after fixes for the scanner screens" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Heuristic Evaluation</li></ul>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3><a href="work/beantown.html">Beantown Baby Diaper Bank</a></h3>
+            <div class="panel"><img class="frame__img" src="img/home/bb-thumb.jpg" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>UX Design</li><li>Prototyping</li></ul>
+          </article>
       </div>
     </div>
   </section>
