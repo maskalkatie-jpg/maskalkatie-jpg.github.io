@@ -420,3 +420,42 @@ footer{background:#1E3A2C;color:#E0E6D2}
 /* forest-hero site-wide fixes */
 .tv-key .k1{background:#2F5D46}.tv-key .k2{background:#C9786A}
 .sc-text h3 a{color:var(--ink)}
+
+/* ===== SIMPLE: clean cards (title + tags) ===== */
+body:has(header.hero) .sec-head{display:block!important;margin:0 0 24px!important}
+body:has(header.hero) .sec-head h2{font-family:Inter,sans-serif!important;font-size:22px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;padding-left:0!important}
+body:has(header.hero) .sec-head h2:before{display:none!important}
+body:has(header.hero) .sec-sub{display:none!important}
+body:has(header.hero) section{padding:56px 0!important}
+.grid3,.feat{gap:28px!important}
+/* one card style everywhere */
+.card,.mini,.rcard{background:#fff!important;border:1px solid rgba(20,38,28,.07)!important;border-radius:20px!important;box-shadow:0 14px 34px -18px rgba(20,38,28,.22)!important;overflow:hidden;display:flex!important;flex-direction:column;padding:0!important}
+.card .thumb,.mini .thumb,.rcard .thumb{aspect-ratio:16/9!important;height:auto!important;padding:0!important;margin:0!important;background:var(--soft)!important;border-radius:0!important;display:block!important;overflow:hidden}
+.card .thumb img,.card .thumb .vid,.mini .thumb img,.rcard .thumb img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;box-shadow:none!important}
+.card .body,.mini .body,.rcard .body{display:flex!important;flex-direction:column;padding:22px 26px 26px!important;gap:10px}
+.card .body h3,.mini .body h3,.rcard .body h3{order:1;font-family:Inter,sans-serif!important;font-weight:400!important;font-size:24px!important;line-height:1.25!important;letter-spacing:-.01em;color:var(--ink);margin:0!important;text-decoration:none!important;transition:color 150ms}
+.card .body .tag,.mini .body .tag,.rcard .body .tag{order:2;font-family:Inter,sans-serif;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:400!important;color:var(--mute)!important}
+.card .body .chips{order:2;display:flex!important;gap:16px;flex-wrap:wrap}
+.card .body .chip{background:none!important;padding:0!important;color:var(--mute)!important;font-size:15px!important;font-weight:400!important}
+.card .body .chip:nth-child(n+3){display:none}
+.card .body .tag{display:none!important}
+.card .body p,.mini .body p,.rcard .body p,.card .more,.rcard .more{display:none!important}
+.card .body .cta{display:none!important}
+@media(hover:hover) and (pointer:fine){.card:hover h3,.mini:hover h3,.rcard:hover h3{color:var(--accent)}}
+/* layouts */
+#work .feat{display:grid!important;grid-template-columns:1fr 1fr}
+#research .grid3{grid-template-columns:repeat(4,1fr)!important}
+#research .rcard .body h3{font-size:19px!important}
+@media(max-width:900px){#work .feat,#research .grid3{grid-template-columns:1fr!important}}
+/* featured: image panel left, title right */
+.showcase{grid-column:1/-1;background:#fff!important;border:1px solid rgba(20,38,28,.07);border-radius:24px!important;box-shadow:0 14px 34px -18px rgba(20,38,28,.22);padding:28px!important;display:grid!important;grid-template-columns:1.35fr 1fr!important;gap:48px!important;align-items:center}
+.showcase .sc-phones{order:-1;background:var(--soft);border-radius:16px;padding:28px 24px 0;align-self:stretch;display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.showcase .sc-text h3{font-family:Inter,sans-serif!important;font-weight:400!important;font-size:44px!important;line-height:1.1!important;letter-spacing:-.02em}
+.showcase .sc-text h3 .arr{display:none}
+.showcase .sc-sub,.showcase .sc-meta{display:none!important}
+.showcase .chips{display:flex;gap:16px;margin:14px 0 26px}
+.showcase .chip{background:none!important;padding:0!important;color:var(--mute)!important;font-size:15px!important;font-weight:400!important}
+.showcase .chip:nth-child(n+3){display:none}
+.showcase .btns .btn{font-size:14px;padding:10px 18px}
+footer{background:transparent!important;color:var(--mute)!important;border-top:1px solid var(--line)}
+#work .card .thumb{aspect-ratio:2.2/1!important}
