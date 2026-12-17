@@ -16,7 +16,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -41,13 +41,19 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <style>
-  /* words-only hero (client's choice): as tall as its words, not a full screen */
-  main > .hero.hero--statement { min-height: 0; height: auto; }
-  .hero--statement .hero__in { min-height: 0; height: auto; padding-block: clamp(72px, 10vw, 140px) clamp(56px, 7vw, 104px); }
-  .hero--statement h1 { font-size: clamp(44px, 6.4vw, 96px); line-height: 1.04; max-width: 16ch; letter-spacing: -0.015em; }
-  .hero--statement .hero__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 44ch; }
-  #work { height: auto; min-height: 0; }
-  #work .group + .grid { margin-top: var(--s-6, 24px); }
+  /* forest hero (client's original style), fills the first screen under the nav */
+  main > .hero.hero--forest { background: #1E3A2C; color: #F7F3EA; min-height: 100svh; height: auto; display: flex; align-items: center; padding: 136px 0 64px; }
+  main > .hero.hero--forest > .wrap { flex: none; height: auto; display: block; }
+  .hero--forest h1 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.12; letter-spacing: -0.015em; color: #F7F3EA; max-width: 22ch; margin: 0 0 40px; text-wrap: balance; }
+  .hero--forest h1 em { font-style: normal; color: #E7C9A8; }
+  .hero-forest__btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hf-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 500; text-decoration: none; border: 1.5px solid transparent; transition: background .2s, transform .15s; }
+  .hf-btn:active { transform: translateY(1px); }
+  .hf-btn--rose { background: #C9786A; color: #fff; }
+  .hf-btn--rose:hover { background: #B8665A; }
+  .hf-btn--ghost { color: #F7F3EA; border-color: #F7F3EA; }
+  .hf-btn--ghost:hover { background: rgba(247,243,234,.1); }
+  .hf-btn:focus-visible { outline: 2px solid #E7C9A8; outline-offset: 3px; }
   #work .card.feature { background: var(--p-surface); border-radius: 16px; padding: clamp(24px, 3vw, 44px); }
   .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; background: var(--p-surface); padding: clamp(20px, 3vw, 40px); margin-bottom: var(--s-6, 24px); }
   .feature__text { display: flex; flex-direction: column; gap: 12px; }
@@ -107,14 +113,11 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div>
-        <h1 id="hero-h">Hi, I&#39;m Katie, a technical product manager</h1>
-        <p class="hero__lead">With a systems engineer&#39;s mind, building products people trust. 8 years shipping regulated products in medical devices and aerospace.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#industry">See my work</a></div>
-      </div>
-    </div></div>
+  <section class="hero hero--forest" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h">Hi, I&#39;m Katie, a technical product manager with a <em>systems engineer&#39;s mind</em>, building products people trust.</h1>
+      <div class="hero-forest__btns"><a class="hf-btn hf-btn--rose" href="#industry">See my work</a><a class="hf-btn hf-btn--ghost" href="about.html">About me</a></div>
+    </div>
   </section>
 
   <section class="section" id="industry" data-moment="photo-chapters" aria-labelledby="industry-h">
