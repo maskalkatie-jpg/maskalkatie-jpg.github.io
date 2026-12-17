@@ -41,6 +41,11 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <style>
+  /* words-only hero (client's choice): as tall as its words, not a full screen */
+  main > .hero.hero--statement { min-height: 0; height: auto; }
+  .hero--statement .hero__in { min-height: 0; height: auto; padding-block: clamp(72px, 10vw, 140px) clamp(56px, 7vw, 104px); }
+  .hero--statement h1 { font-size: clamp(44px, 6.4vw, 96px); line-height: 1.04; max-width: 16ch; letter-spacing: -0.015em; }
+  .hero--statement .hero__lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 44ch; }
   #work .panel { --p-h: 286px; }
   #research .panel { --p-h: 160px; }
   #critiques .panel { --p-h: 220px; }
@@ -56,7 +61,7 @@
 </head>
 <body>
 <!-- type: service (a person hired: technical product manager)
-     deal: hero split (film dealt first, dealt again: no film to play), nav nav-centre (nav-mega dealt first, dealt again: four plain words, no menu groups),
+     deal: hero statement (client asked for words only; was split), nav nav-centre (nav-mega dealt first, dealt again: four plain words, no menu groups),
      close close-type (close-photo dealt first, dealt again: no landscape photograph of the client to fill it), footer footer-dark, rhythm space, buttons arrow, mark stack; palette: the client's own (Moss and rose: forest on cream, start.mjs brand), type plex
      moments: photo-chapters in #industry -->
 <header class="nav nav--centre">
@@ -79,15 +84,12 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+  <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
         <h1 id="hero-h">Hi, I&#39;m Katie, a technical product manager</h1>
         <p class="hero__lead">With a systems engineer&#39;s mind, building products people trust. 8 years shipping regulated products in medical devices and aerospace.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#industry">See my work</a></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/home/about-headshot.jpg" alt="Katie Maskal smiling, in a studio portrait" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="Katie Maskal">
       </div>
     </div></div>
   </section>
