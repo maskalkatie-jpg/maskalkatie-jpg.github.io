@@ -6,16 +6,20 @@
 <meta name="description" content="Katie Maskal, product manager portfolio">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216e">
+<link rel="stylesheet" href="css/style.css?v=20261217a">
 </head><body>
 <nav class="nav"><div class="wrap"><a class="brand" href="index.html">Katie Maskal</a>
 <ul><li><a href="index.html#industry">Industry</a></li><li><a href="index.html#work">Case studies</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div></nav>
 <main>
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="wrap"><div>
 <h1>Hi, I'm Katie, a technical product manager with a <em>systems engineer's mind</em>, building products people trust.</h1>
 <div class="btns"><a class="btn" href="#industry">See my work</a><a class="btn ghost" href="about.html">About me</a></div>
+</div><svg class="hmap" viewBox="0 0 480 440" aria-hidden="true"><defs><clipPath id="hc"><circle cx="240" cy="220" r="96"/></clipPath></defs>
+<path class="ln" d="M240 124 C240 80 150 80 120 56"/><path class="ln" d="M330 190 C380 160 400 120 400 100"/><path class="ln" d="M175 290 C140 330 110 360 100 384"/><path class="ln" d="M310 290 C350 330 380 360 390 384"/>
+<circle cx="240" cy="220" r="108" fill="#E7C9A8"/><image href="img/about-headshot.jpg" x="144" y="110" width="192" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/>
+<g class="pl"><rect x="42.2" y="29" width="155.6" height="42" rx="21" fill="#C9786A"/><text x="120" y="55" text-anchor="middle" style="fill:#fff">User research</text></g><g class="pl"><rect x="317.6" y="79" width="164.79999999999998" height="42" rx="21" fill="#fff"/><text x="400" y="105" text-anchor="middle" style="fill:var(--ink)">Business goals</text></g><g class="pl"><rect x="31.400000000000006" y="369" width="137.2" height="42" rx="21" fill="#2F5D46"/><text x="100" y="395" text-anchor="middle" style="fill:#fff">Engineering</text></g><g class="pl"><rect x="326.0" y="369" width="128.0" height="42" rx="21" fill="#fff"/><text x="390" y="395" text-anchor="middle" style="fill:var(--ink)">Regulation</text></g></svg></div></header>
 
-</div></header>
+<section class="statement" aria-label="What I do"><div class="wrap"><p class="mo-wh" data-moment="word-highlight">Medical devices taught me how complex systems fail. Human factors research taught me why people struggle with them. As a product manager, I build for <strong>both</strong>, so people can trust what they use.</p></div></section>
 
 <section id="industry"><div class="wrap">
 <div class="sec-head"><h2>Industry work</h2><p class="sec-sub">Eight years shipping regulated products in medical devices and aerospace.</p></div>
@@ -41,4 +45,9 @@
 
 </main>
 <footer><div class="wrap">© 2026 Katie Maskal · Product management, human factors and UX research</div></footer>
-</body></html>
+<div class="cursor" aria-hidden="true">Read</div><script>(function(){var c=document.querySelector(".cursor");document.querySelectorAll("a.card,a.mini,.showcase").forEach(function(el){el.addEventListener("mouseenter",function(){c.classList.add("on")});el.addEventListener("mouseleave",function(){c.classList.remove("on")})});addEventListener("mousemove",function(e){c.style.left=e.clientX+"px";c.style.top=e.clientY+"px"})})()</script><script>(function(){var p=document.querySelector('.mo-wh');if(!p)return;
+function wrap(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w))}else{var s=document.createElement('span');s.className='mo-w';s.textContent=w;f.appendChild(s)}});n.replaceChild(f,c)}else wrap(c)})}
+wrap(p);var ws=p.querySelectorAll('.mo-w');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ws.forEach(function(w){w.classList.add('is-on')});return}
+var t=0;function u(){t=0;var mid=innerHeight*.62;ws.forEach(function(w){w.classList.toggle('is-on',w.getBoundingClientRect().top<mid)})}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})()</script></body></html>
