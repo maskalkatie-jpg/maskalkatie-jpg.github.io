@@ -1,53 +1,263 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katie Maskal · Product Manager</title>
-<meta name="claude:search" content="A personal portfolio website for a product manager with case studies on UX research, information architecture, usability testing and an AI wellness app prototype. Visitors browse project cards, read case studies with charts and screenshots, and find contact details. Clean editorial layout with serif headings on a warm light background.">
-<meta name="description" content="Katie Maskal, product manager portfolio">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261217b">
-</head><body>
-<nav class="nav"><div class="wrap"><a class="brand" href="index.html">Katie Maskal</a>
-<ul><li><a href="index.html#industry">Industry</a></li><li><a href="index.html#work">Case studies</a></li><li><a href="about.html">About</a></li><li><a href="about.html#contact">Contact</a></li></ul></div></nav>
-<main>
-<header class="hero"><div class="wrap"><div>
-<h1>Hi, I'm Katie, a technical product manager with a <em>systems engineer's mind</em>, building products people trust.</h1>
-<div class="btns"><a class="btn" href="#industry">See my work</a><a class="btn ghost" href="about.html">About me</a></div>
-</div><svg class="hmap" viewBox="0 0 480 440" aria-hidden="true"><defs><clipPath id="hc"><circle cx="240" cy="220" r="96"/></clipPath></defs>
-<path class="ln" d="M240 124 C240 80 150 80 120 56"/><path class="ln" d="M330 190 C380 160 400 120 400 100"/><path class="ln" d="M175 290 C140 330 110 360 100 384"/><path class="ln" d="M310 290 C350 330 380 360 390 384"/>
-<circle cx="240" cy="220" r="108" fill="#E7C9A8"/><image href="img/about-headshot.jpg" x="144" y="110" width="192" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/>
-<g class="pl"><rect x="42.2" y="29" width="155.6" height="42" rx="21" fill="#C9786A"/><text x="120" y="55" text-anchor="middle" style="fill:#fff">User research</text></g><g class="pl"><rect x="317.6" y="79" width="164.79999999999998" height="42" rx="21" fill="#fff"/><text x="400" y="105" text-anchor="middle" style="fill:var(--ink)">Business goals</text></g><g class="pl"><rect x="31.400000000000006" y="369" width="137.2" height="42" rx="21" fill="#2F5D46"/><text x="100" y="395" text-anchor="middle" style="fill:#fff">Engineering</text></g><g class="pl"><rect x="326.0" y="369" width="128.0" height="42" rx="21" fill="#fff"/><text x="390" y="395" text-anchor="middle" style="fill:var(--ink)">Regulation</text></g></svg></div></header>
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katie Maskal: technical product manager for regulated products</title>
+<meta name="description" content="Case studies and industry work from a technical product manager with eight years in medical devices and aerospace.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Katie Maskal, technical product manager">
+<meta property="og:description" content="Industry work, case studies and research from eight years in medical devices and aerospace.">
+<meta property="og:image" content="https://maskalkatie-jpg.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f3ea">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f7f3ea; --p-surface: #e0e6d2; --p-ink: #14261c; --p-muted: #5b675c;
+  --p-accent: #2f5d46; --p-accent-ink: #f7f3ea; --p-action: #2f5d46; --p-action-ink: #f7f3ea;
+  --p-inv-bg: #14261c; --p-inv-surface: #213228; --p-inv-ink: #f7f3ea; --p-inv-muted: #999e94;
+  --p-inv-accent: #f7f3ea; --p-inv-accent-ink: #14261c; --p-inv-action: #f7f3ea; --p-inv-action-ink: #14261c;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<style>
+  #work .panel { --p-h: 286px; }
+  #research .panel { --p-h: 160px; }
+  #critiques .panel { --p-h: 220px; }
+  @media (max-width: 639px) { #critiques .grid.fill { flex: none; } #critiques .grid.fill > .frame--fill { flex: none; height: 500px; } }
+  @media (max-width: 639px) { #work .panel { --p-h: 116px; } #research .panel { --p-h: 222px; } }
+  @media (min-width: 640px) and (max-width: 1199px) and (orientation: landscape) { #more, #critiques, #research { --h: 2; } #work .panel { --p-h: 160px; } #research .panel { --p-h: 560px; } }
+  @media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) { #featured .frame { aspect-ratio: auto; height: 500px; } }
+  #featured .frame { aspect-ratio: 628 / 700; background: var(--p-surface); }
+  #featured .frame__img, #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .frame__img { object-fit: contain; }
+  #work .panel, #research .panel, #critiques .frame, #more .frame { background: var(--p-surface); }
+  .card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body>
+<!-- type: service (a person hired: technical product manager)
+     deal: hero split (film dealt first, dealt again: no film to play), nav nav-centre (nav-mega dealt first, dealt again: four plain words, no menu groups),
+     close close-type (close-photo dealt first, dealt again: no landscape photograph of the client to fill it), footer footer-dark, rhythm space, buttons arrow, mark stack; palette: the client's own (Moss and rose: forest on cream, start.mjs brand), type plex
+     moments: photo-chapters in #industry -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Katie Maskal</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#industry">Industry</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Case studies</a></div>
+      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Email me</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Hi, I&#39;m Katie, a technical product manager</h1>
+        <p class="hero__lead">With a systems engineer&#39;s mind, building products people trust. 8 years shipping regulated products in medical devices and aerospace.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#industry">See my work</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="img/home/about-headshot.jpg" alt="Katie Maskal smiling, in a studio portrait" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="Katie Maskal">
+      </div>
+    </div></div>
+  </section>
 
+  <section class="section" id="industry" data-moment="photo-chapters" aria-labelledby="industry-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="industry-h">Industry work at Kestra, Boeing and Solta</h2><p>Three roles, from human factors and requirements to technical product management.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/home/ind-kestra-thumb.jpg" alt="A patient wearing the Kestra ASSURE defibrillator beside its app screens" width="1000" height="562"></figure>
+          <h3><a href="work/kestra.html">Technical Product Management</a></h3>
+          <p>Kestra Medical Technologies, wearable defibrillator. Building requirements and a roadmap for a wearable defibrillator&#39;s app and connected products, driven by real-world use-error data.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/home/ind-boeing-factory.jpg" alt="Boeing 777X aircraft on the Everett factory floor" width="1280" height="964"></figure>
+          <h3><a href="work/boeing.html">Program Integration &amp; Process Improvement</a></h3>
+          <p>Boeing, 777X avionics. Led 30 subsystem teams through avionics integration, and cut 3 months from 777-8F development by redesigning supplier reviews.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/home/ind-solta-products.jpg" alt="Solta Medical aesthetic laser systems" width="1883" height="900"></figure>
+          <h3><a href="work/solta.html">Human Factors &amp; Requirements Engineering</a></h3>
+          <p>Solta Medical, aesthetic lasers. 12% fewer user errors from research-backed process changes, plus full traceability across two laser device lines.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-<section id="industry"><div class="wrap">
-<div class="sec-head"><h2>Industry work</h2></div>
-<div class="grid3"><a class="mini" href="work/kestra.html"><div class="thumb"><img src="img/ind-kestra-thumb.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">Kestra Medical Technologies · Wearable defibrillator</span><h3>Technical Product Management</h3><p>Building requirements and a roadmap for a wearable defibrillator's app and connected products, driven by real-world use-error data.</p></div></a><a class="mini" href="work/boeing.html"><div class="thumb"><img src="img/ind-boeing-thumb.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">Boeing · 777X avionics</span><h3>Program Integration &amp; Process Improvement</h3><p>Led 30 subsystem teams through avionics integration, and cut 3 months from 777-8F development by redesigning supplier reviews.</p></div></a><a class="mini" href="work/solta.html"><div class="thumb"><img src="img/ind-solta-thumb.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">Solta Medical · Aesthetic lasers</span><h3>Human Factors &amp; Requirements Engineering</h3><p>12% fewer user errors from research-backed process changes, plus full traceability across two laser device lines.</p></div></a></div>
-</div></section>
+  <section class="section" id="featured" aria-labelledby="featured-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="featured-h">AI Product Development</h2>
+          <p class="t-lead">Beyond the Diagnosis: Beary, an AI companion for people newly diagnosed with bipolar disorder.</p>
+          <p class="muted">Fall 2026 · AI product concept · Team of 3</p>
+          <p>Live prototype, Gen AI, safety testing and a business model. <a class="link" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></p>
+          <p><a class="link" href="work/beyond-the-diagnosis.html">Read case study</a></p>
+        </div>
+        <div class="frame frame--split frame--photo span-6 start-7">
+          <img class="frame__img" src="img/home/btd-phones.jpg" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy" data-source="client" data-subject="Beary app screens">
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="work"><div class="wrap">
-<div class="sec-head"><h2>Case studies</h2></div>
-<div class="feat"><div class="showcase"><div class="sc-text"><h3><a href="work/beyond-the-diagnosis.html">AI Product <span class="nw">Development<span class="arr">↗</span></span></a></h3><p class="sc-sub">Beyond the Diagnosis: Beary, an AI companion for people newly diagnosed with bipolar disorder</p><p class="sc-meta">Fall 2026 <span>·</span> AI product concept <span>·</span> Team of 3</p><div class="chips"><span class="chip">Live prototype</span><span class="chip">Gen AI</span><span class="chip">Safety testing</span><span class="chip">Business model</span></div><div class="btns"><a class="btn" href="work/beyond-the-diagnosis.html">Read case study</a><a class="btn ghost" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></div></div><div class="sc-phones"><div class="phone"><span class="cam"></span><img src="img/btd-alex.jpg" alt="Beary welcome screen" loading="lazy"></div><div class="phone"><span class="cam"></span><img src="img/btd-a1.jpg" alt="Beary home screen with yesterday's summary and next visit" loading="lazy"></div><div class="phone"><span class="cam"></span><img src="img/btd-a_Patterns.jpg" alt="Beary patterns screen with mood and energy map" loading="lazy"></div></div></div><a class="card" href="work/red-cross.html"><div class="thumb"><img src="img/rc-scorecard.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">American Red Cross · Navigation study</span><h3>Quantitative UX Research</h3><p>Card sort, then a 51-person tree test. The evidence pointed to targeted label and path fixes instead of a costly full redesign.</p><div class="chips"><span class=chip>Card sort</span><span class=chip>Tree test</span><span class=chip>Cluster analysis</span><span class=chip>Stats</span></div><span class="more">Read case study →</span></div></a><a class="card" href="work/dopcuff.html"><div class="thumb"><video class="vid" autoplay muted loop playsinline preload="metadata" poster="img/dopcuff-3d-poster.jpg"><source src="video/dopcuff-turntable.mp4" type="video/mp4"></video></div><div class="body"><span class="tag">DopCuff · Medical device startup</span><h3>Product Discovery &amp; Lean UX</h3><p>A blood pressure monitor for LVAD heart-pump patients that I co-founded: clinician discovery, market sizing, a 510(k) plan and a provisional patent, then revisited with Lean UX.</p><div class="chips"><span class=chip>Lean UX</span><span class=chip>Hypotheses</span><span class=chip>Story mapping</span><span class=chip>Med device</span></div><span class="more">Read case study →</span></div></a><a class="card" href="work/adella.html"><div class="thumb"><img src="img/ad-roadmap.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">Adella · The Cleveland Orchestra</span><h3>Usability Testing &amp; Roadmapping</h3><p>A moderated study with expert listeners, turned into a severity-ranked roadmap, including evidence to skip social features.</p><div class="chips"><span class=chip>Usability testing</span><span class=chip>Prioritization</span></div><span class="more">Read case study →</span></div></a><a class="card" href="work/gym-master.html"><div class="thumb"><img src="img/gm-segments.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">Gym Master · Gym booking app</span><h3>Mixed-Methods UX Research</h3><p>A solo study across two member segments that found the booking friction costing a local gym engagement.</p><div class="chips"><span class=chip>Solo study</span><span class=chip>Feature desirability</span></div><span class="more">Read case study →</span></div></a></div>
-</div></section>
+  <section class="section g2" id="work" aria-labelledby="cases-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3><a href="work/red-cross.html">Quantitative UX Research</a></h3>
+            <p>Card sort, then a 51-person tree test. The evidence pointed to targeted label and path fixes instead of a costly full redesign.</p>
+            <p class="t-small muted">American Red Cross · Navigation study</p>
+            <div class="panel"><img class="frame__img" src="img/home/rc-scorecard.jpg" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><a href="work/dopcuff.html">Product Discovery &amp; Lean UX</a></h3>
+            <p>A blood pressure monitor for LVAD heart-pump patients that I co-founded: clinician discovery, market sizing, a 510(k) plan and a provisional patent, then revisited with Lean UX.</p>
+            <p class="t-small muted">DopCuff · Medical device startup</p>
+            <div class="panel"><img class="frame__img" src="img/home/dopcuff-3d-poster.jpg" alt="The DopCuff blood pressure cuff with its monitor" loading="lazy"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+            <h3><a href="work/adella.html">Usability Testing &amp; Roadmapping</a></h3>
+            <p>A moderated study with expert listeners, turned into a severity-ranked roadmap, including evidence to skip social features.</p>
+            <p class="t-small muted">Adella · The Cleveland Orchestra</p>
+            <div class="panel"><img class="frame__img" src="img/home/ad-roadmap.jpg" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"></div>
+          </article>
+        <article class="card card--row card--open span-6">
+            <h3><a href="work/gym-master.html">Mixed-Methods UX Research</a></h3>
+            <p>A solo study across two member segments that found the booking friction costing a local gym engagement.</p>
+            <p class="t-small muted">Gym Master · Gym booking app</p>
+            <div class="panel"><img class="frame__img" src="img/home/gm-segments.jpg" alt="Two member types side by side, with what each can see in the app" loading="lazy"></div>
+          </article>
+      </div>
+    </div>
+  </section>
 
-<section><div class="wrap">
-<div class="sec-head"><h2>More projects</h2></div>
-<div class="grid3"><a class="mini" href="work/bentleysafe.html"><div class="thumb"><img src="img/bs-thumb.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">BentleySafe · Campus safety app</span><h3>Feature Prioritization</h3><p>Raising retention of a campus safety app with Kano-prioritized features.</p></div></a><a class="mini" href="work/raysecur.html"><div class="thumb"><img src="img/rs-thumb.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">RaySecur · Mail-screening system</span><h3>Heuristic Evaluation</h3><p>An expert review of a mail-screening scanner used by mailroom staff and officers, with 44 prioritized fixes.</p></div></a><a class="mini" href="work/beantown.html"><div class="thumb"><img src="img/bb-thumb.jpg" alt="" loading="lazy"></div><div class="body"><span class="tag">Beantown Baby Diaper Bank · Nonprofit website</span><h3>UX Design &amp; Prototyping</h3><p>One nonprofit site, two audiences: funders and donors.</p></div></a></div>
-</div></section>
+  <section class="section" id="more" style="--hm: 2" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="more-h">More projects</h2><p>Prioritization, expert review and a nonprofit website.</p></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-5">
+          <li data-peek-to="bs" tabindex="0"><span class="rows__name"><a href="work/bentleysafe.html">Feature Prioritization</a></span><p>Raising retention of a campus safety app with Kano-prioritized features.</p><span class="rows__value">BentleySafe · Campus safety app</span></li>
+<li data-peek-to="rs" tabindex="0"><span class="rows__name"><a href="work/raysecur.html">Heuristic Evaluation</a></span><p>An expert review of a mail-screening scanner used by mailroom staff and officers, with 44 prioritized fixes.</p><span class="rows__value">RaySecur · Mail-screening system</span></li>
+<li data-peek-to="bb" tabindex="0"><span class="rows__name"><a href="work/beantown.html">UX Design &amp; Prototyping</a></span><p>One nonprofit site, two audiences: funders and donors.</p><span class="rows__value">Beantown Baby Diaper Bank · Nonprofit website</span></li>
 
-<section id="research"><div class="wrap">
-<div class="sec-head"><h2>Research &amp; critical reviews</h2><p class="sec-sub">Research reviews and product critiques, where I take a study or a shipped product and draw out what it means for product design.</p></div>
-<div class="grid3"><div class="rcard"><a class="thumb" href="docs/research-paper.pdf" target="_blank" rel="noopener"><img src="img/res-paper.jpg" alt="" loading="lazy"></a><div class="body"><span class="tag">Critical review · Conversational AI</span><h3>Can we replace human connection with technology?</h3><p>A review of a 2018 experiment on self-disclosure to chatbots. People who believed they were talking to a chatbot got the same emotional, relational and psychological benefits as people who believed they were talking to a person.</p><p class="why"><b>What it shows:</b> Turning a study into design rules for conversational AI: invest in conversation quality, and be open that it's a bot.</p><a class="more" href="docs/research-paper.pdf" target="_blank" rel="noopener">View presentation (PDF) →</a></div></div><div class="rcard"><a class="thumb" href="docs/research-driving.pdf" target="_blank" rel="noopener"><img src="img/res-driving.jpg" alt="" loading="lazy"></a><div class="body"><span class="tag">Research synthesis · Simulation</span><h3>Driving simulators: does feeling real make a skill transfer?</h3><p>Simulators are now highly immersive, but there's no strong evidence that simulator training reduces crashes for new drivers. Sweden's skid-track training at first increased accidents through overconfidence.</p><p class="why"><b>What it shows:</b> Separating how real an experience feels from whether it changes behavior, the same gap as engagement metrics vs. outcomes.</p><a class="more" href="docs/research-driving.pdf" target="_blank" rel="noopener">View presentation (PDF) →</a></div></div><div class="rcard"><a class="thumb" href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener"><img src="img/res-laser.jpg" alt="" loading="lazy"></a><div class="body"><span class="tag">Product critique · Medical device</span><h3>Designing audible alarms for an aesthetic laser</h3><p>How the brain sorts sounds before we pay attention to them, applied to the Clear + Brilliant laser. Clinicians watch the patient, not the console, so the beeps are their main speed feedback. The “too fast” warning changes pitch but not volume.</p><p class="why"><b>What it shows:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p><a class="more" href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a></div></div><div class="rcard"><a class="thumb" href="docs/review-tinder.pdf" target="_blank" rel="noopener"><img src="img/res-tinder.jpg" alt="" loading="lazy"></a><div class="body"><span class="tag">Product critique · Consumer app</span><h3>Helping users make better decisions in Tinder</h3><p>How people set goals, check their progress and change strategy, applied to a dating app. Tinder shows how many matches you get, but not why profiles get passed over, and it doesn’t show whether paid boosts work.</p><p class="why"><b>What it shows:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p><a class="more" href="docs/review-tinder.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a></div></div></div>
-</div></section>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="bs" src="img/home/bs-thumb.jpg" alt="Features sorted into build now and later"><img class="frame__img" data-peek-for="rs" src="img/home/rs-thumb.jpg" alt="Before and after fixes for the scanner screens" hidden><img class="frame__img" data-peek-for="bb" src="img/home/bb-thumb.jpg" alt="Two audiences, grant funders and community donors, on one site" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="research" aria-labelledby="research-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head"><h2 id="research-h">Research &amp; critical reviews</h2><p>Research reviews and product critiques, where I take a study or a shipped product and draw out what it means for product design.</p></div>
+      <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3><a href="docs/research-paper.pdf" target="_blank" rel="noopener">Can we replace human connection with technology?</a></h3>
+            <p class="t-small">A review of a 2018 experiment on self-disclosure to chatbots. People who believed they were talking to a chatbot got the same emotional, relational and psychological benefits as people who believed they were talking to a person.</p>
+            <p><b>What it shows:</b> Turning a study into design rules for conversational AI: invest in conversation quality, and be open that it&#39;s a bot.</p>
+            <p class="t-small muted">Critical review · Conversational AI</p>
+            <p><a class="link" href="docs/research-paper.pdf" target="_blank" rel="noopener">View presentation (PDF)</a></p>
+            <div class="panel"><img class="frame__img" src="img/home/res-paper.jpg" alt="The title slide: a chat between a person and a bot" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><a href="docs/research-driving.pdf" target="_blank" rel="noopener">Driving simulators: does feeling real make a skill transfer?</a></h3>
+            <p class="t-small">Simulators are now highly immersive, but there&#39;s no strong evidence that simulator training reduces crashes for new drivers. Sweden&#39;s skid-track training at first increased accidents through overconfidence.</p>
+            <p><b>What it shows:</b> Separating how real an experience feels from whether it changes behavior, the same gap as engagement metrics vs. outcomes.</p>
+            <p class="t-small muted">Research synthesis · Simulation</p>
+            <p><a class="link" href="docs/research-driving.pdf" target="_blank" rel="noopener">View presentation (PDF)</a></p>
+            <div class="panel"><img class="frame__img" src="img/home/res-driving.jpg" alt="A race car seen from a driving simulator" loading="lazy"></div>
+          </article>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="critiques" aria-labelledby="critiques-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head"><h2 id="critiques-h">Product critiques</h2><p>A shipped product, the research behind how people use it, and a specific fix.</p></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="c0" tabindex="0"><span class="rows__name"><a href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Designing audible alarms for an aesthetic laser</a></span><p class="t-small">How the brain sorts sounds before we pay attention to them, applied to the Clear + Brilliant laser. Clinicians watch the patient, not the console, so the beeps are their main speed feedback. The “too fast” warning changes pitch but not volume.</p><p class="t-small"><b>What it shows:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p><span class="rows__value">Product critique · Medical device</span></li>
+<li data-peek-to="c1" tabindex="0"><span class="rows__name"><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping users make better decisions in Tinder</a></span><p class="t-small">How people set goals, check their progress and change strategy, applied to a dating app. Tinder shows how many matches you get, but not why profiles get passed over, and it doesn’t show whether paid boosts work.</p><p class="t-small"><b>What it shows:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p><span class="rows__value">Product critique · Consumer app</span></li>
 
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="c0" src="img/home/res-laser.jpg" alt="Beep patterns for normal and too-fast laser passes"><img class="frame__img" data-peek-for="c1" src="img/home/res-tinder.jpg" alt="A dating profile card with a missing-feedback note" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">© 2026 Katie Maskal · Product management, human factors and UX research</div></footer>
-<script>(function(){var p=document.querySelector('.mo-wh');if(!p)return;
-function wrap(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w))}else{var s=document.createElement('span');s.className='mo-w';s.textContent=w;f.appendChild(s)}});n.replaceChild(f,c)}else wrap(c)})}
-wrap(p);var ws=p.querySelectorAll('.mo-w');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){ws.forEach(function(w){w.classList.add('is-on')});return}
-var t=0;function u(){t=0;var mid=innerHeight*.62;ws.forEach(function(w){w.classList.toggle('is-on',w.getBoundingClientRect().top<mid)})}
-addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})()</script></body></html>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Let&#39;s talk</h2>
+        <p>I&#39;m looking for product management and technical product management roles, especially in health tech, medical devices and AI-native products.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:maskal.katie@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Katie Maskal</a>
+          <p class="footer__lede">Product management, human factors and UX research.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#industry">Industry</a></li><li><a href="#work">Case studies</a></li><li><a href="#more">More projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="#research">Reviews</a></li><li><a href="#critiques">Critiques</a></li><li><a href="#featured">Beary</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">About me</a></li><li><a href="https://www.linkedin.com/in/katie-maskal-618102150/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:maskal.katie@gmail.com">Email</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Katie Maskal</span>
+        <span>Boeing factory photograph by SounderBruce, CC BY-SA 4.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Email me</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
