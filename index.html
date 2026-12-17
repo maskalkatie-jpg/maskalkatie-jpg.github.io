@@ -16,7 +16,7 @@
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -39,12 +39,34 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <style>
   .km { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #1E3A2C; color: #E7C9A8; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 13px; letter-spacing: .02em; margin-right: 2px; flex: none; }
   footer .km { background: #E7C9A8; color: #1E3A2C; }
+  /* ===== glossy layer + one hover style for everything clickable ===== */
+  main > .hero.hero--forest { position: relative; overflow: hidden; }
+  main > .hero.hero--forest::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,36,27,.55) 0%, rgba(16,36,27,.25) 45%, rgba(16,36,27,0) 70%); pointer-events: none; }
+  main > .hero.hero--forest::after { content: ""; position: absolute; inset: -20%; background: radial-gradient(40% 30% at 70% 30%, rgba(220,230,222,.18), transparent 70%); animation: gloss-drift 14s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes gloss-drift { from { transform: translate(-6%, -3%); } to { transform: translate(6%, 4%); } }
+  main > .hero.hero--forest > .wrap { position: relative; z-index: 1; }
+  .hf-btn--rose { background: linear-gradient(180deg, #DA8E80 0%, #C9786A 55%, #B6665A 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.18); }
+  .hf-btn--ghost { backdrop-filter: blur(6px); background: rgba(247,243,234,.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+  .hf-btn:hover { transform: translateY(-2px); }
+  /* glossy panels: a soft sheen across every picture panel and the Beary card */
+  #work .panel, #more .panel, #research .panel, #critiques .frame, .mo-ph__pic { position: relative; overflow: hidden; }
+  #work .card.feature { position: relative; flex: none; }
+  #work .panel::after, #more .panel::after, #research .panel::after, #critiques .frame::after, #work .card.feature::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.22) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(255,255,255,.35); transition: opacity .3s; }
+  #work .card.feature { background: linear-gradient(160deg, #E8EDDC 0%, #DCE3CD 60%, #D3DCC3 100%); }
+  .btn--primary { background-image: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+  /* one hover style: title turns rose, picture lifts with a shadow */
+  :is(#work, #more, #research) .card h3 a, .mo-ph__ch h3 a, #critiques .rows__name a, footer a, .nav a:not(.btn):not(.nav__logo) { transition: color .2s; }
+  :is(#work, #more, #research) .card:hover h3 a, #work .feature:hover h3 a, .mo-ph__ch:hover h3 a, .mo-ph__ch h3 a:hover, #critiques .rows li:hover .rows__name a, footer .closing__links a:hover, .nav a:not(.btn):not(.nav__logo):hover { color: #C9786A; }
+  :is(#work, #more, #research) .card .panel, #work .feature, #critiques .frame { transition: transform .25s, box-shadow .25s; }
+  :is(#work, #more, #research) .card:hover .panel, #work .feature:hover, #critiques .grid:hover .frame { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(30,58,44,.12); }
+  #work .feature:hover .feature__img img { transform: scale(1.02); }
+  .feature__img img { transition: transform .3s; }
+  @media (prefers-reduced-motion: reduce) { main > .hero.hero--forest::after { animation: none; } }
   /* forest hero (client's original style), fills the first screen under the nav */
-  main > .hero.hero--forest { background: #1E3A2C; color: #F7F3EA; min-height: 0; height: auto; display: flex; align-items: center; padding: clamp(112px, 12vw, 168px) 0 clamp(56px, 7vw, 104px); }
+  main > .hero.hero--forest { background: #10241B url("img/home/hero-gloss.jpg") 70% center / cover no-repeat; color: #F7F3EA; min-height: 0; height: auto; display: flex; align-items: center; padding: clamp(112px, 12vw, 168px) 0 clamp(56px, 7vw, 104px); }
   main > .hero.hero--forest > .wrap { flex: none; height: auto; display: block; }
   .hero--forest h1 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.12; letter-spacing: -0.015em; color: #F7F3EA; max-width: 22ch; margin: 0 0 40px; text-wrap: balance; }
   .hero--forest h1 em { font-style: normal; color: #E7C9A8; }
@@ -90,6 +112,101 @@
   #work .panel, #research .panel, #critiques .frame, #more .panel { background: var(--p-surface); }
   .card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
+<style>
+  /* ===== ice layer (2026-12-17, KT style guide): frosted glass on icy silver, black buttons, Inter throughout ===== */
+  :root { --p-bg: #EEF2F6; --p-surface: #E9EEF4; --p-ink: #1A1F26; --p-muted: #5C6773; --p-accent: #111418; --p-accent-ink: #fff; --p-action: #111418; --p-action-ink: #fff;
+    --font-display: "Inter", system-ui, sans-serif; --font-text: "Inter", system-ui, sans-serif; --display-weight: 500; }
+  html, body { background: radial-gradient(55% 35% at 88% 0%, rgba(207,200,240,.45), transparent 70%), radial-gradient(45% 35% at 0% 30%, rgba(191,224,238,.55), transparent 70%), radial-gradient(45% 35% at 100% 75%, rgba(243,210,222,.35), transparent 70%), #EAEFF4; background-attachment: fixed; }
+  main > section, main > .section { background: transparent; }
+  .nav { background: rgba(238,242,246,.7); backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid rgba(255,255,255,.7); }
+  .km { background: #111418; color: #fff; font-family: "Inter", sans-serif; font-weight: 600; font-size: 12px; }
+  footer .km { background: #111418; color: #fff; }
+  /* hero: words on the icy page, no texture */
+  main > .hero.hero--forest { background: transparent; color: #1A1F26; }
+  main > .hero.hero--forest::before, main > .hero.hero--forest::after { content: none; }
+  .hero--forest h1 { font-family: "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; color: #1A1F26; max-width: 20ch; }
+  .hero--forest h1 em { color: #5A7491; }
+  .hf-btn--rose { background: #111418; color: #fff; box-shadow: 0 8px 20px -10px rgba(17,20,24,.6); }
+  .hf-btn--rose:hover { background: #2A3340; }
+  .hf-btn--ghost { color: #111418; border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.55); backdrop-filter: blur(12px); box-shadow: 0 8px 20px -14px rgba(40,60,90,.4); }
+  .hf-btn--ghost:hover { background: rgba(255,255,255,.85); }
+  .hf-btn:focus-visible { outline: 2px solid #34506E; }
+  /* headings: one sans */
+  main h2, footer h2 { font-family: "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.03em; }
+  main h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.01em; }
+  /* frosted glass cards */
+  :is(#industry, #work, #more) .grid > .card, #work .card.feature, #research .grid > .card, #critiques .grid > .card { background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; padding: 16px 16px 18px; backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); transition: transform .25s, box-shadow .25s; }
+  #work .card.feature { padding: clamp(20px, 2.6vw, 36px); }
+  :is(#industry, #work, #more, #research, #critiques) .grid > .card:hover, #work .card.feature:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -24px rgba(40,60,90,.55); }
+  :is(#industry, #work, #more, #research, #critiques) .card .panel, #work .feature { transform: none !important; }
+  :is(#industry, #work, #more, #research, #critiques) .card:hover .panel { transform: none; box-shadow: none; }
+  :is(#industry, #work, #more) .grid > .card h3 { padding: 0 4px; }
+  :is(#industry, #work, #more) .grid > .card .pills { padding: 0 2px; }
+  #work .panel, #more .panel, #research .panel, #industry .panel, #critiques .frame { background: #E9EEF4; border: 0; box-shadow: none; backdrop-filter: none; border-radius: 14px; }
+  #work .card.feature { background: rgba(255,255,255,.5); }
+  #work .panel::after, #more .panel::after, #research .panel::after, #critiques .frame::after, #work .card.feature::after { content: none; }
+  #critiques .frame { border: 1px solid rgba(255,255,255,.9); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); }
+  .pills li, #work .grid > .card .pills li, #more .grid > .card .pills li, #industry .pills li, #work .card.feature .pills li { background: rgba(255,255,255,.75); border: 1px solid rgba(26,31,38,.08); color: #4A5563; font-size: 13px; padding: 7px 12px; }
+  /* one hover color */
+  :is(#industry, #work, #more, #research, #critiques) .card:hover h3 a, #work .feature:hover h3 a, #critiques .rows li:hover .rows__name a, footer .closing__links a:hover, .nav a:not(.btn):not(.nav__logo):hover { color: #34506E; }
+  .btn--primary { background: #111418; color: #fff; background-image: none; box-shadow: none; }
+  .btn--primary:hover { background: #2A3340; }
+  /* Industry cards */
+  #industry .panel { --p-h: 240px; position: relative; overflow: hidden; }
+  #industry .panel .frame__img { object-fit: cover; width: 100%; height: 100%; transition: transform .4s; }
+  #industry .card:hover .frame__img { transform: scale(1.03); }
+  #industry .grid > .card { display: flex; flex-direction: column; gap: 10px; }
+  #industry .grid > .card h3, #industry .grid > .card .pills, #industry .grid > .card > .panel { margin: 0; }
+  #industry .grid > .card > h3 a { min-height: 0; transition: color .2s; }
+  #industry, #research { height: auto; min-height: 0; }
+  @media (max-width: 639px) { #industry .panel { --p-h: 200px; } #industry .grid { row-gap: 24px; } }
+  #work .card.feature .feature__img img { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 98%); mask-image: linear-gradient(180deg, #000 80%, transparent 98%); }
+  /* closing: frosted, dark text, black button */
+  footer.footer { background: rgba(255,255,255,.35); backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,.8); color: #1A1F26; --p-ink: #1A1F26; --p-muted: #5C6773; }
+  footer.footer h2, footer.footer h3, footer.footer a, footer.footer p, footer.footer span { color: inherit; }
+  footer.footer .footer__col h3, footer.footer .footer__legal { color: #6F7A88; }
+  footer.footer .btn--primary { background: #111418; color: #fff; }
+  footer.footer .km { color: #fff !important; }
+  /* whole card opens its page: the title link stretches over the card */
+  :is(#industry, #work, #more, #research, #critiques) .grid > .card, #work .card--lead { position: relative; cursor: pointer; }
+  :is(#industry, #work, #more, #research, #critiques) .card h3 a::after, #work .card--lead h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; z-index: 1; }
+  #research .card p a, #critiques .card p a, .lead__proto { position: relative; z-index: 2; }
+  #more .lead__foot .pills { margin: 0; }
+  .hover-video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* Beary: same card as the others, full width */
+  #work .card--lead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; padding: 16px 16px 18px; backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); transition: transform .25s, box-shadow .25s; }
+  #work .card--lead:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -24px rgba(40,60,90,.55); }
+  #work .card--lead:hover h3 a { color: #34506E; }
+  #work .card--lead h3 { margin: 0; padding: 0 4px; }
+  #work .card--lead h3 a { min-height: 0; }
+  #work .card--lead .panel { --p-h: 400px; margin: 0; background: #E9EEF4; border-radius: 14px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding-top: 24px; }
+  #work .card--lead .panel .frame__img { object-fit: contain; object-position: center bottom; height: 100%; width: 100%; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, #000 82%, transparent 99%); }
+  .lead__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 2px; }
+  .lead__foot .pills { margin: 0; }
+  .lead__proto { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: #111418; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s; }
+  .lead__proto:hover { background: #2A3340; }
+  @media (max-width: 639px) { #work .card--lead .panel { --p-h: 240px; } }
+  /* background glow layer: fixed behind everything (works on phones too) */
+  html { background: #E8EEF4 !important; } body { background: transparent !important; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42% 32% at 92% 4%,rgba(196,186,240,.62),transparent 70%),radial-gradient(40% 34% at 2% 28%,rgba(170,214,236,.7),transparent 70%),radial-gradient(38% 30% at 96% 62%,rgba(244,196,214,.5),transparent 70%),radial-gradient(36% 30% at 8% 92%,rgba(186,226,214,.55),transparent 70%),radial-gradient(30% 24% at 55% 45%,rgba(214,226,248,.5),transparent 70%),linear-gradient(160deg,#EAF0F7 0%,#E6ECF3 50%,#EDEAF4 100%); }
+  /* no hyphen breaks in headings */
+  h1, h2, h3, .hero--forest h1 { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; word-break: normal; }
+  /* phone: critiques stack cleanly, picture at its own shape */
+  @media (max-width: 639px) {
+    #critiques .rows > li { grid-template-columns: 1fr !important; row-gap: 6px; }
+    #critiques .rows__value { grid-column: 1; grid-row: auto; text-align: left; max-width: none; color: var(--p-muted); font-size: 14px; }
+    #critiques .grid.fill > .frame--fill, #critiques .frame { height: auto !important; aspect-ratio: 16 / 9; flex: none; }
+    #critiques .frame .frame__img { object-fit: contain; }
+  }
+  #critiques { height: auto; min-height: 0; }
+  #critiques .panel { --p-h: 220px; background: #E9EEF4; border-radius: 14px; }
+  #critiques .panel .frame__img { object-fit: contain; }
+  @media (max-width: 639px) { #critiques .panel { --p-h: 200px; } }
+  :is(#research, #critiques) .grid { align-items: stretch; }
+  :is(#research, #critiques) .grid > .card { display: flex !important; flex-direction: column; align-self: stretch; height: auto; }
+  :is(#research, #critiques) .grid > .card > .panel { margin-top: auto !important; flex: none !important; }
+  .km{font-size:0!important;color:transparent!important;background-color:#111418!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='white' stroke-width='1' opacity='.55'/%3E%3Cg stroke='white' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 12V4.5M12 12h7.5M12 12v7.5M12 12H4.5'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='12' cy='12' r='2.7'/%3E%3Ccircle cx='12' cy='4.5' r='1.9'/%3E%3Ccircle cx='19.5' cy='12' r='1.9'/%3E%3Ccircle cx='12' cy='19.5' r='1.9'/%3E%3Ccircle cx='4.5' cy='12' r='1.9'/%3E%3C/g%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:66%!important}
+</style>
 </head>
 <body>
 <!-- type: service (a person hired: technical product manager)
@@ -123,39 +240,36 @@
     </div>
   </section>
 
-  <section class="section" id="industry" data-moment="photo-chapters" aria-labelledby="industry-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="industry-h">Industry work at Kestra, Boeing and Solta</h2><p>Three roles, from human factors and requirements to technical product management.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/home/ind-kestra-thumb.jpg" alt="A patient wearing the Kestra ASSURE defibrillator beside its app screens" width="1000" height="562"></figure>
-          <h3><a href="work/kestra.html">Technical Product Management</a></h3>
-          <p>Kestra Medical Technologies, wearable defibrillator. Building requirements and a roadmap for a wearable defibrillator&#39;s app and connected products, driven by real-world use-error data.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/home/ind-boeing-factory.jpg" alt="Boeing 777X aircraft on the Everett factory floor" width="1280" height="964"></figure>
-          <h3><a href="work/boeing.html">Program Integration &amp; Process Improvement</a></h3>
-          <p>Boeing, 777X avionics. Led 30 subsystem teams through avionics integration, and cut 3 months from 777-8F development by redesigning supplier reviews.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="img/home/ind-solta-products.jpg" alt="Solta Medical aesthetic laser systems" width="1883" height="900"></figure>
-          <h3><a href="work/solta.html">Human Factors &amp; Requirements Engineering</a></h3>
-          <p>Solta Medical, aesthetic lasers. 12% fewer user errors from research-backed process changes, plus full traceability across two laser device lines.</p>
-        </li>
-      </ol>
+  <section class="section" id="industry" aria-labelledby="industry-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="industry-h">Industry work</h2><p>Three roles at Kestra, Boeing and Solta, from human factors and requirements to technical product management.</p></div>
+      <div class="grid">
+          <article class="card card--row card--open span-4">
+            <h3><a href="work/kestra.html">Kestra Medical Technologies</a></h3>
+            <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-kestra-thumb.jpg" alt="A patient wearing the Kestra ASSURE defibrillator beside its app screens" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Technical Product Management</li></ul>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3><a href="work/boeing.html">Boeing</a></h3>
+            <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-boeing-factory.jpg" alt="Boeing 777X aircraft on the Everett factory floor" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Program Integration</li><li>Process Improvement</li></ul>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3><a href="work/solta.html">Solta Medical</a></h3>
+            <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-solta-products.jpg" alt="Solta Medical aesthetic laser systems" loading="lazy"></div>
+            <ul class="pills" aria-label="Skills"><li>Human Factors</li><li>Requirements Engineering</li></ul>
+          </article>
+      </div>
     </div>
   </section>
 
   <section class="section" id="work" aria-labelledby="cases-h">
     <div class="wrap">
       <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
-      <article class="card card--open feature">
-        <div class="feature__text">
-          <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
-          <p class="feature__links"><a class="link" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a><a class="link" href="work/beyond-the-diagnosis.html">Read case study</a></p>
-          <ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul>
-        </div>
-        <div class="feature__img"><img src="img/home/btd-phones.jpg" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"></div>
+      <article class="card card--row card--open card--lead">
+        <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
+        <div class="panel"><img class="frame__img" src="img/home/btd-phones.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"></div>
+        <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul><a class="lead__proto" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></div>
       </article>
       <div class="grid">
           <article class="card card--row card--open span-6">
@@ -165,7 +279,7 @@
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="work/dopcuff.html">DopCuff</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/dopcuff-3d-poster.jpg" alt="The DopCuff blood pressure cuff with its monitor" loading="lazy"></div>
+            <div class="panel"><video class="frame__img hover-video" src="video/dopcuff-turntable.mp4" poster="img/home/dopcuff-3d-poster.jpg" muted loop playsinline preload="none" aria-label="The DopCuff blood pressure cuff with its monitor, rotating"></video></div>
             <ul class="pills" aria-label="Skills"><li>Product Discovery</li><li>Lean UX</li></ul>
           </article>
           <article class="card card--row card--open span-6">
@@ -199,7 +313,7 @@
           <article class="card card--row card--open span-4">
             <h3><a href="work/beantown.html">Beantown Baby Diaper Bank</a></h3>
             <div class="panel"><img class="frame__img" src="img/home/bb-thumb.jpg" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"></div>
-            <ul class="pills" aria-label="Skills"><li>UX Design</li><li>Prototyping</li></ul>
+            <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>UX Design</li><li>Prototyping</li></ul><a class="lead__proto" href="https://beantown-baby-diaper-bank-proto.webflow.io/" target="_blank" rel="noopener">Try the prototype</a></div>
           </article>
       </div>
     </div>
@@ -232,21 +346,29 @@
   <section class="section" id="critiques" aria-labelledby="critiques-h" style="--hm: 2">
     <div class="wrap">
       <div class="section-head"><h2 id="critiques-h">Product critiques</h2><p>A shipped product, the research behind how people use it, and a specific fix.</p></div>
-      <div class="grid grid--top fill" data-peek>
-        <ul class="rows span-6">
-          <li data-peek-to="c0" tabindex="0"><span class="rows__name"><a href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Designing audible alarms for an aesthetic laser</a></span><p class="t-small">How the brain sorts sounds before we pay attention to them, applied to the Clear + Brilliant laser. Clinicians watch the patient, not the console, so the beeps are their main speed feedback. The “too fast” warning changes pitch but not volume.</p><p class="t-small"><b>What it shows:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p><span class="rows__value">Product critique · Medical device</span></li>
-<li data-peek-to="c1" tabindex="0"><span class="rows__name"><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping users make better decisions in Tinder</a></span><p class="t-small">How people set goals, check their progress and change strategy, applied to a dating app. Tinder shows how many matches you get, but not why profiles get passed over, and it doesn’t show whether paid boosts work.</p><p class="t-small"><b>What it shows:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p><span class="rows__value">Product critique · Consumer app</span></li>
-
-        </ul>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="c0" src="img/home/res-laser.jpg" alt="Beep patterns for normal and too-fast laser passes"><img class="frame__img" data-peek-for="c1" src="img/home/res-tinder.jpg" alt="A dating profile card with a missing-feedback note" hidden>
-        </div>
+      <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3><a href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Designing audible alarms for an aesthetic laser</a></h3>
+            <p class="t-small">How the brain sorts sounds before we pay attention to them, applied to the Clear + Brilliant laser. Clinicians watch the patient, not the console, so the beeps are their main speed feedback. The “too fast” warning changes pitch but not volume.</p>
+            <p><b>What it shows:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p>
+            <p class="t-small muted">Product critique · Medical device</p>
+            <p><a class="link" href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
+            <div class="panel"><img class="frame__img" src="img/home/res-laser.jpg" alt="Beep patterns for normal and too-fast laser passes" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping users make better decisions in Tinder</a></h3>
+            <p class="t-small">How people set goals, check their progress and change strategy, applied to a dating app. Tinder shows how many matches you get, but not why profiles get passed over, and it doesn’t show whether paid boosts work.</p>
+            <p><b>What it shows:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p>
+            <p class="t-small muted">Product critique · Consumer app</p>
+            <p><a class="link" href="docs/review-tinder.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
+            <div class="panel"><img class="frame__img" src="img/home/res-tinder.jpg" alt="A dating profile card with a missing-feedback note" loading="lazy"></div>
+          </article>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--ice" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
@@ -279,5 +401,14 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+/* DopCuff: the turntable video plays only while its card is hovered */
+document.querySelectorAll('.hover-video').forEach(function(v){
+  var card=v.closest('.card'); if(!card) return;
+  if(!matchMedia('(hover: hover)').matches) return;
+  card.addEventListener('mouseenter',function(){v.play().catch(function(){})});
+  card.addEventListener('mouseleave',function(){v.pause();v.currentTime=0});
+});
+</script>
 </body>
 </html>
