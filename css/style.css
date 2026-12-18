@@ -541,10 +541,6 @@ h1,h2,h3{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:n
 .jcards li::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#34506E;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
 }
 
-/* custom iridescent cursor */
-html,body{cursor:url("../img/cursor-32.png") 4 2,auto;cursor:-webkit-image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,auto;cursor:image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,auto}
-a,button,[role=button],summary,label,.card{cursor:url("../img/cursor-32.png") 4 2,pointer;cursor:-webkit-image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,pointer;cursor:image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,pointer}
-input,textarea{cursor:text}
 /* gloss layer (soap-bubble sheen) 2026-12-18 */
 :root{--gl-hi:radial-gradient(130% 75% at 14% -12%,rgba(255,255,255,.9),rgba(255,255,255,0) 56%);--gl-iri:linear-gradient(135deg,rgba(255,206,232,.30) 0%,rgba(220,214,255,.22) 38%,rgba(196,230,255,.24) 68%,rgba(198,246,236,.26) 100%);--gl-sh:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(205,195,255,.22),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 16px 38px -26px rgba(40,60,90,.5)}
 :is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,
