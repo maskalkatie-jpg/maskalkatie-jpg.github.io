@@ -540,3 +540,8 @@ h1,h2,h3{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:n
 .jcards li{position:relative}
 .jcards li::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#34506E;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
 }
+
+/* custom iridescent cursor */
+html,body{cursor:url("../img/cursor-32.png") 4 2,auto;cursor:-webkit-image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,auto;cursor:image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,auto}
+a,button,[role=button],summary,label,.card{cursor:url("../img/cursor-32.png") 4 2,pointer;cursor:-webkit-image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,pointer;cursor:image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,pointer}
+input,textarea{cursor:text}
