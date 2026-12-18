@@ -533,3 +533,10 @@ h1,h2,h3{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:n
 .hero-vid{margin:28px 0 8px;max-width:900px}
 .hero-btns{margin:24px 0 0}
 .km{font-size:0!important;color:transparent!important;background-color:#111418!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='white' stroke-width='1' opacity='.55'/%3E%3Cg stroke='white' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 12V4.5M12 12h7.5M12 12v7.5M12 12H4.5'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='12' cy='12' r='2.7'/%3E%3Ccircle cx='12' cy='4.5' r='1.9'/%3E%3Ccircle cx='19.5' cy='12' r='1.9'/%3E%3Ccircle cx='12' cy='19.5' r='1.9'/%3E%3Ccircle cx='4.5' cy='12' r='1.9'/%3E%3C/g%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:66%!important}
+
+/* journey v3: dashed stem from each dot down to its card, with an anchor dot on the card top */
+@media(min-width:1001px){
+.jdot i::after{content:"";position:absolute;left:7px;top:16px;width:2px;height:calc((100 - var(--y)) * 1.3px + 6px);background:repeating-linear-gradient(to bottom,#34506E 0 5px,transparent 5px 10px);opacity:.55}
+.jcards li{position:relative}
+.jcards li::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#34506E;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+}
