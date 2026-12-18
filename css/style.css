@@ -491,7 +491,7 @@ footer{background:transparent!important;color:var(--mute)!important;border-top:1
 .glance{background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
 
 /* ===== 2026-12-17 ice layer (KT style guide: frosted glass on icy silver, black buttons, one sans) ===== */
-:root{--bg:#EEF2F6;--soft:#E9EEF4;--line:#DCE3EB;--accent:#34506E;--accent2:#34506E;--ink:#1A1F26;--ink2:#4A5563;--mute:#6F7A88;--paper:#fff;--serif:"Inter",system-ui,-apple-system,Segoe UI,sans-serif}
+:root{--bg:#EEF2F6;--soft:#E9EEF4;--line:#DCE3EB;--accent:#34506E;--accent2:#34506E;--ink:#1A1F26;--ink2:#4A5563;--mute:#535D6B;--paper:#fff;--serif:"Inter",system-ui,-apple-system,Segoe UI,sans-serif}
 html,body{overflow-x:clip}
 body{background:radial-gradient(55% 35% at 88% 0%,rgba(207,200,240,.45),transparent 70%),radial-gradient(45% 35% at 0% 30%,rgba(191,224,238,.55),transparent 70%),radial-gradient(45% 35% at 100% 75%,rgba(243,210,222,.35),transparent 70%),#EAEFF4;background-attachment:fixed}
 h1,h2,h3,.brand,.cs-hero h1,.cs-hero .subhead,.kpi b,.stats b,.impact b{letter-spacing:-.02em}
@@ -545,3 +545,35 @@ h1,h2,h3{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:n
 html,body{cursor:url("../img/cursor-32.png") 4 2,auto;cursor:-webkit-image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,auto;cursor:image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,auto}
 a,button,[role=button],summary,label,.card{cursor:url("../img/cursor-32.png") 4 2,pointer;cursor:-webkit-image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,pointer;cursor:image-set(url("../img/cursor-32.png") 1x,url("../img/cursor-64.png") 2x) 4 2,pointer}
 input,textarea{cursor:text}
+/* gloss layer (soap-bubble sheen) 2026-12-18 */
+:root{--gl-hi:radial-gradient(130% 75% at 14% -12%,rgba(255,255,255,.9),rgba(255,255,255,0) 56%);--gl-iri:linear-gradient(135deg,rgba(255,206,232,.30) 0%,rgba(220,214,255,.22) 38%,rgba(196,230,255,.24) 68%,rgba(198,246,236,.26) 100%);--gl-sh:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(205,195,255,.22),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 16px 38px -26px rgba(40,60,90,.5)}
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,
+.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:var(--gl-hi),var(--gl-iri),rgba(255,255,255,.42)!important;border-color:rgba(255,255,255,.95)!important;box-shadow:var(--gl-sh)!important}
+:is(#industry,#work,#more,#research,#critiques) .grid>.card:hover,#work .card.feature:hover,.doclist a:hover{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(205,195,255,.32),inset 0 -14px 26px -18px rgba(140,165,235,.6),0 22px 46px -24px rgba(40,60,90,.55)!important}
+.pills li,.ab-pill,.chips li,.tags li,.chip{background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),linear-gradient(180deg,#E4E8EE 0%,#CDD3DC 55%,#C2C9D3 100%)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,135,160,.35),0 0 0 1px rgba(175,190,235,.55),0 0 6px -1px rgba(210,180,240,.55),0 4px 10px -5px rgba(40,55,80,.45)!important}
+.btn,.btn--primary,.hf-btn--rose,a.btn{background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),linear-gradient(180deg,#2a2f37,#111418 60%,#0b0d10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(150,170,255,.18),0 8px 20px -10px rgba(17,20,24,.6)!important;border-color:transparent!important;color:#fff!important}
+.km{box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 4px rgba(160,170,255,.25),0 3px 8px -3px rgba(17,20,24,.5)}
+.nav,header.site-nav{box-shadow:inset 0 -1px 0 rgba(255,255,255,.9),0 6px 20px -16px rgba(40,60,90,.35)}
+.card .panel,.card--lead .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+/* readability: darker muted text + clearer card edges */
+:root{--mute:#535D6B;--muted:#535D6B;--text-2:#535D6B}
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{outline:1px solid rgba(52,80,110,.10);outline-offset:-1px}
+.pills li,.ab-pill,.chip{color:#1A1F26!important}
+/* card separation from background */
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:var(--gl-hi),var(--gl-iri),rgba(255,255,255,.74)!important;outline:1px solid rgba(52,80,110,.16)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(205,195,255,.25),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 1px 2px rgba(30,45,70,.08),0 18px 40px -22px rgba(30,45,70,.38)!important}
+.card .panel,.card--lead .panel{background:#DCE3EC!important;box-shadow:inset 0 1px 2px rgba(30,45,70,.10),inset 0 0 0 1px rgba(52,80,110,.06)!important}
+/* one surface: card = picture area, only the content stands out */
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead{background:radial-gradient(130% 70% at 14% -14%,rgba(255,255,255,.75),rgba(255,255,255,0) 50%),linear-gradient(135deg,rgba(255,214,236,.18),rgba(214,226,255,.12) 45%,rgba(200,244,240,.16)),#E1E7EF!important}
+.card .panel--clear{background:transparent!important;box-shadow:none!important;outline:0!important;border:0!important;isolation:auto!important}.card .panel--clear::before,.card .panel--clear::after{content:none!important}
+.card .panel--clear video[poster*="dopcuff"],.card .panel--clear img[src*="dopcuff"]{mix-blend-mode:multiply;filter:brightness(1.11) saturate(1.06)}
+/* linked skill chips (About) */
+a.chip--link{text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:transform .2s,box-shadow .2s}
+a.chip--link::after{content:"\2197";font-size:.85em;opacity:.6;transition:opacity .2s,transform .2s}
+a.chip--link:hover{transform:translateY(-2px)}
+a.chip--link:hover::after{opacity:1;transform:translate(1px,-1px)}
+a.chip--link:focus-visible{outline:2px solid #34506E;outline-offset:2px}
+/* case/About panels: whiter, lighter tint */
+.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:linear-gradient(135deg,rgba(255,214,236,.10),rgba(214,226,255,.07) 50%,rgba(200,244,240,.10)),rgba(255,255,255,.93)!important}
+/* softer, whiter page background */
+html{background:#EFF3F8!important}
+body::before{opacity:.55!important}

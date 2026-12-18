@@ -164,7 +164,7 @@
   /* closing: frosted, dark text, black button */
   footer.footer { background: rgba(255,255,255,.35); backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,.8); color: #1A1F26; --p-ink: #1A1F26; --p-muted: #5C6773; }
   footer.footer h2, footer.footer h3, footer.footer a, footer.footer p, footer.footer span { color: inherit; }
-  footer.footer .footer__col h3, footer.footer .footer__legal { color: #6F7A88; }
+  footer.footer .footer__col h3, footer.footer .footer__legal { color: #535D6B; }
   footer.footer .btn--primary { background: #111418; color: #fff; }
   footer.footer .km { color: #fff !important; }
   /* whole card opens its page: the title link stretches over the card */
@@ -211,7 +211,39 @@
   :is(#research, #critiques) .grid > .card > .panel { margin-top: auto !important; flex: none !important; }
   .km{font-size:0!important;color:transparent!important;background-color:#111418!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='white' stroke-width='1' opacity='.55'/%3E%3Cg stroke='white' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 12V4.5M12 12h7.5M12 12v7.5M12 12H4.5'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='12' cy='12' r='2.7'/%3E%3Ccircle cx='12' cy='4.5' r='1.9'/%3E%3Ccircle cx='19.5' cy='12' r='1.9'/%3E%3Ccircle cx='12' cy='19.5' r='1.9'/%3E%3Ccircle cx='4.5' cy='12' r='1.9'/%3E%3C/g%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:66%!important}
 </style>
-<style id="cursor-style">html,body{cursor:url("img/cursor-32.png") 4 2,auto;cursor:-webkit-image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,auto;cursor:image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,auto}a,button,[role=button],summary,label,.card{cursor:url("img/cursor-32.png") 4 2,pointer;cursor:-webkit-image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,pointer;cursor:image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,pointer}input,textarea{cursor:text}</style><style id="beary-full">#work .card--lead .panel .frame__img[src*="btd-phones"]{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important;padding:8px 0}#work .card--lead .panel{align-items:center!important;padding-top:0!important;--p-h:460px}@media (max-width:700px){#work .card--lead .panel{--p-h:280px}}</style></head>
+<style id="cursor-style">html,body{cursor:url("img/cursor-32.png") 4 2,auto;cursor:-webkit-image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,auto;cursor:image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,auto}a,button,[role=button],summary,label,.card{cursor:url("img/cursor-32.png") 4 2,pointer;cursor:-webkit-image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,pointer;cursor:image-set(url("img/cursor-32.png") 1x,url("img/cursor-64.png") 2x) 4 2,pointer}input,textarea{cursor:text}</style><style id="beary-full">#work .card--lead .panel .frame__img[src*="btd-phones"]{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important;padding:8px 0}#work .card--lead .panel{align-items:center!important;padding-top:0!important;--p-h:460px}@media (max-width:700px){#work .card--lead .panel{--p-h:280px}}</style><style id="gloss-layer">/* gloss layer (soap-bubble sheen) 2026-12-18 */
+:root{--gl-hi:radial-gradient(130% 75% at 14% -12%,rgba(255,255,255,.9),rgba(255,255,255,0) 56%);--gl-iri:linear-gradient(135deg,rgba(255,206,232,.30) 0%,rgba(220,214,255,.22) 38%,rgba(196,230,255,.24) 68%,rgba(198,246,236,.26) 100%);--gl-sh:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(205,195,255,.22),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 16px 38px -26px rgba(40,60,90,.5)}
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,
+.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:var(--gl-hi),var(--gl-iri),rgba(255,255,255,.42)!important;border-color:rgba(255,255,255,.95)!important;box-shadow:var(--gl-sh)!important}
+:is(#industry,#work,#more,#research,#critiques) .grid>.card:hover,#work .card.feature:hover,.doclist a:hover{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(205,195,255,.32),inset 0 -14px 26px -18px rgba(140,165,235,.6),0 22px 46px -24px rgba(40,60,90,.55)!important}
+.pills li,.ab-pill,.chips li,.tags li,.chip{background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),linear-gradient(180deg,#E4E8EE 0%,#CDD3DC 55%,#C2C9D3 100%)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,135,160,.35),0 0 0 1px rgba(175,190,235,.55),0 0 6px -1px rgba(210,180,240,.55),0 4px 10px -5px rgba(40,55,80,.45)!important}
+.btn,.btn--primary,.hf-btn--rose,a.btn{background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),linear-gradient(180deg,#2a2f37,#111418 60%,#0b0d10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(150,170,255,.18),0 8px 20px -10px rgba(17,20,24,.6)!important;border-color:transparent!important;color:#fff!important}
+.km{box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 4px rgba(160,170,255,.25),0 3px 8px -3px rgba(17,20,24,.5)}
+.nav,header.site-nav{box-shadow:inset 0 -1px 0 rgba(255,255,255,.9),0 6px 20px -16px rgba(40,60,90,.35)}
+.card .panel,.card--lead .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+/* readability: darker muted text + clearer card edges */
+:root{--mute:#535D6B;--muted:#535D6B;--text-2:#535D6B}
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{outline:1px solid rgba(52,80,110,.10);outline-offset:-1px}
+.pills li,.ab-pill,.chip{color:#1A1F26!important}
+/* card separation from background */
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:var(--gl-hi),var(--gl-iri),rgba(255,255,255,.74)!important;outline:1px solid rgba(52,80,110,.16)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(205,195,255,.25),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 1px 2px rgba(30,45,70,.08),0 18px 40px -22px rgba(30,45,70,.38)!important}
+.card .panel,.card--lead .panel{background:#DCE3EC!important;box-shadow:inset 0 1px 2px rgba(30,45,70,.10),inset 0 0 0 1px rgba(52,80,110,.06)!important}
+/* one surface: card = picture area, only the content stands out */
+:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead{background:radial-gradient(130% 70% at 14% -14%,rgba(255,255,255,.75),rgba(255,255,255,0) 50%),linear-gradient(135deg,rgba(255,214,236,.18),rgba(214,226,255,.12) 45%,rgba(200,244,240,.16)),#E1E7EF!important}
+.card .panel--clear{background:transparent!important;box-shadow:none!important;outline:0!important;border:0!important;isolation:auto!important}.card .panel--clear::before,.card .panel--clear::after{content:none!important}
+.card .panel--clear video[poster*="dopcuff"],.card .panel--clear img[src*="dopcuff"]{mix-blend-mode:multiply;filter:brightness(1.11) saturate(1.06)}
+/* linked skill chips (About) */
+a.chip--link{text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:transform .2s,box-shadow .2s}
+a.chip--link::after{content:"\2197";font-size:.85em;opacity:.6;transition:opacity .2s,transform .2s}
+a.chip--link:hover{transform:translateY(-2px)}
+a.chip--link:hover::after{opacity:1;transform:translate(1px,-1px)}
+a.chip--link:focus-visible{outline:2px solid #34506E;outline-offset:2px}
+/* case/About panels: whiter, lighter tint */
+.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:linear-gradient(135deg,rgba(255,214,236,.10),rgba(214,226,255,.07) 50%,rgba(200,244,240,.10)),rgba(255,255,255,.93)!important}
+/* softer, whiter page background */
+html{background:#EFF3F8!important}
+body::before{opacity:.55!important}
+</style></head>
 <body>
 <!-- type: service (a person hired: technical product manager)
      deal: hero statement (client asked for words only; was split), nav nav-centre (nav-mega dealt first, dealt again: four plain words, no menu groups),
@@ -272,28 +304,28 @@
       <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
       <article class="card card--row card--open card--lead">
         <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
-        <div class="panel"><img class="frame__img" src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="panel panel--clear"><img class="frame__img" src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul><a class="lead__proto" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></div>
       </article>
       <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a href="work/red-cross.html">American Red Cross</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/rc-scorecard.jpg" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"><video class="hover-clip" src="video/rc-hover.mp4" style="background:#fff;object-fit:cover" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/rc-scorecard.webp" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"><video class="hover-clip" src="video/rc-hover.mp4" style="background:#fff;object-fit:cover" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <ul class="pills" aria-label="Skills"><li>Quantitative UX Research</li></ul>
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="work/dopcuff.html">DopCuff</a></h3>
-            <div class="panel"><video class="frame__img hover-video" src="video/dopcuff-turntable.mp4" poster="img/home/dopcuff-3d-poster.jpg" muted loop playsinline preload="none" aria-label="The DopCuff blood pressure cuff with its monitor, rotating"></video></div>
+            <div class="panel panel--clear"><video class="frame__img hover-video" src="video/dopcuff-turntable.mp4" poster="img/home/dopcuff-3d-poster.jpg" muted loop playsinline preload="none" aria-label="The DopCuff blood pressure cuff with its monitor, rotating"></video></div>
             <ul class="pills" aria-label="Skills"><li>Product Discovery</li><li>Lean UX</li></ul>
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="work/adella.html">Adella</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/ad-roadmap.jpg" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/ad-roadmap.webp" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Usability Testing</li><li>Roadmapping</li></ul>
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="work/gym-master.html">Gym Master</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/gm-segments.jpg" alt="Two member types side by side, with what each can see in the app" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/gm-segments.webp" alt="Two member types side by side, with what each can see in the app" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Mixed-Methods UX Research</li></ul>
           </article>
       </div>
@@ -306,17 +338,17 @@
       <div class="grid">
           <article class="card card--row card--open span-4">
             <h3><a href="work/bentleysafe.html">BentleySafe</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/bs-thumb.jpg" alt="Features sorted into build now and later" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/bs-thumb.webp" alt="Features sorted into build now and later" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Feature Prioritization</li></ul>
           </article>
           <article class="card card--row card--open span-4">
             <h3><a href="work/raysecur.html">RaySecur</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/rs-thumb.jpg" alt="Before and after fixes for the scanner screens" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/rs-thumb.webp" alt="Before and after fixes for the scanner screens" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Heuristic Evaluation</li></ul>
           </article>
           <article class="card card--row card--open span-4">
             <h3><a href="work/beantown.html">Beantown Baby Diaper Bank</a></h3>
-            <div class="panel"><img class="frame__img" src="img/home/bb-thumb.jpg" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"><video class="hover-clip" src="video/bb-hover.mp4" style="background:#fff;object-fit:cover;object-position:left top" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/bb-thumb.webp" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"><video class="hover-clip" src="video/bb-hover.mp4" style="background:#fff;object-fit:cover;object-position:left top" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>UX Design</li><li>Prototyping</li></ul><a class="lead__proto" href="https://beantown-baby-diaper-bank-proto.webflow.io/" target="_blank" rel="noopener">Try the prototype</a></div>
           </article>
       </div>
@@ -357,7 +389,7 @@
             <p><b>Product takeaway:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p>
             <p class="t-small muted">Product critique · Medical device</p>
             <p><a class="link" href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
-            <div class="panel"><img class="frame__img" src="img/home/res-laser.jpg" alt="Beep patterns for normal and too-fast laser passes" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/res-laser.webp" alt="Beep patterns for normal and too-fast laser passes" loading="lazy"></div>
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping users make better decisions in Tinder</a></h3>
@@ -365,7 +397,7 @@
             <p><b>Product takeaway:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p>
             <p class="t-small muted">Product critique · Consumer app</p>
             <p><a class="link" href="docs/review-tinder.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
-            <div class="panel"><img class="frame__img" src="img/home/res-tinder.jpg" alt="A dating profile card with a missing-feedback note" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/res-tinder.webp" alt="A dating profile card with a missing-feedback note" loading="lazy"></div>
           </article>
       </div>
     </div>
