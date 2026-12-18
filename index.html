@@ -246,6 +246,17 @@ a.chip--link:focus-visible{outline:2px solid #34506E;outline-offset:2px}
 /* softer, whiter page background */
 html{background:#EFF3F8!important}
 body::before{opacity:.55!important}
+</style><style id="contact-about">/* home contact + footer match the About page (KT 2026-12-18) */
+.contact-sec{padding:120px 0 80px}
+.contact-sec .contact{border-radius:24px;padding:64px;text-align:center}
+.contact-sec .contact h2{font-size:clamp(30px,3vw,40px);margin:0 0 14px}
+.contact-sec .contact p{margin:0 auto 28px;max-width:520px;font-size:18px;line-height:1.55}
+.contact__btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact__btns .btn{border-radius:999px!important;min-height:50px;padding:0 24px!important;font-weight:600}
+.contact__btns .m-arrow,.contact__btns .btn::after{display:none!important}
+footer.site-foot{padding:40px 0;font-size:14px;text-align:center;color:var(--mute,#535D6B);border-top:1px solid rgba(255,255,255,.7)}
+footer.site-foot small{display:block;margin-top:6px;font-size:12px;opacity:.8}
+@media(max-width:700px){.contact-sec{padding:72px 0 48px}.contact-sec .contact{padding:40px 24px}.contact__btns .btn{width:100%}}
 </style><link rel="stylesheet" href="css/theme-h.css?v=4"></head>
 <body>
 <!-- type: service (a person hired: technical product manager)
@@ -407,33 +418,12 @@ body::before{opacity:.55!important}
   </section>
 </main>
 
-<footer class="footer closing footer--ice" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Let&#39;s talk</h2>
-        <p>I&#39;m looking for product management and technical product management roles, especially in health tech, medical devices and AI-native products.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:maskal.katie@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="km" aria-hidden="true">KM</span>Katie Maskal</a>
-          <p class="footer__lede">Product management, human factors and UX research.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#industry">Industry</a></li><li><a href="#work">Case studies</a></li><li><a href="#more">More projects</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Research</h3><ul><li><a href="#research">Reviews</a></li><li><a href="#critiques">Critiques</a></li><li><a href="work/beyond-the-diagnosis.html">Beary</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">About me</a></li><li><a href="https://www.linkedin.com/in/katie-maskal-618102150/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:maskal.katie@gmail.com">Email</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Katie Maskal</span>
-        <span>Boeing factory photograph by SounderBruce, CC BY-SA 4.0</span>
-      </div>
-    </div>
-  </div>
-</footer>
+<section class="contact-sec" id="contact" aria-labelledby="close-h"><div class="wrap"><div class="contact">
+<h2 id="close-h">Let&#39;s talk</h2>
+<p>I&#39;m looking for product management and technical product management roles, especially in health tech, medical devices and AI-native products.</p>
+<div class="contact__btns"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">maskal.katie@gmail.com</a><a class="btn btn--primary" href="https://www.linkedin.com/in/katie-maskal-618102150/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></div></section>
+<footer class="site-foot"><div class="wrap">&copy; 2026 Katie Maskal &middot; Product management, human factors and UX research<br><small>Boeing factory photograph by SounderBruce, CC BY-SA 4.0</small></div></footer>
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Email me</a>
 </nav>
