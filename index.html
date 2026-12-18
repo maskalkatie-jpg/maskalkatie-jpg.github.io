@@ -172,6 +172,10 @@
   :is(#industry, #work, #more, #research, #critiques) .card h3 a::after, #work .card--lead h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; z-index: 1; }
   #research .card p a, #critiques .card p a, .lead__proto { position: relative; z-index: 2; }
   #more .lead__foot .pills { margin: 0; }
+  /* hover clips: a recording of the prototype fades in over the thumbnail while the card is hovered */
+  .hover-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #E9EEF4; opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 1; }
+  .card.is-playing .hover-clip { opacity: 1; }
+  @media (hover: none), (prefers-reduced-motion: reduce) { .hover-clip { display: none; } }
   .hover-video { width: 100%; height: 100%; object-fit: contain; display: block; }
   /* Beary: same card as the others, full width */
   #work .card--lead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; padding: 16px 16px 18px; backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); transition: transform .25s, box-shadow .25s; }
@@ -268,7 +272,7 @@
       <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
       <article class="card card--row card--open card--lead">
         <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
-        <div class="panel"><img class="frame__img" src="img/home/btd-phones.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"></div>
+        <div class="panel"><img class="frame__img" src="img/home/btd-phones.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul><a class="lead__proto" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></div>
       </article>
       <div class="grid">
@@ -402,6 +406,13 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script>
+/* Hover clips: fade a prototype recording over the thumbnail while the card is hovered */
+document.querySelectorAll('.hover-clip').forEach(function(v){
+  var card=v.closest('.card'); if(!card) return;
+  if(!matchMedia('(hover: hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  card.addEventListener('mouseenter',function(){v.currentTime=0;var pr=v.play();if(pr)pr.then(function(){card.classList.add('is-playing')}).catch(function(){})});
+  card.addEventListener('mouseleave',function(){card.classList.remove('is-playing');setTimeout(function(){if(!card.classList.contains('is-playing'))v.pause()},350)});
+});
 /* DopCuff: the turntable video plays only while its card is hovered */
 document.querySelectorAll('.hover-video').forEach(function(v){
   var card=v.closest('.card'); if(!card) return;
