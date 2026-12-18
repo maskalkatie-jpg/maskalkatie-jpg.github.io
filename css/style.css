@@ -400,7 +400,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0;backgro
 /* ===== V2: deep forest hero, cream page, sage statement ===== */
 :root{--bg:#EEF2F6;--line:#E6DFD0;--paper:#fff}
 .nav{background:color-mix(in srgb,#EEF2F6 92%,transparent)!important}
-.chip{background:#F2DDD6!important;color:#8E463B!important}
+.chip{background:rgba(255,255,255,.75)!important;color:#1A1F26!important;border:1px solid rgba(26,31,38,.08)}
 .btn{background:#34506E}.btn:hover{background:#264D3A}
 .btn.ghost{background:transparent;color:#34506E;border-color:#34506E}
 .sec-head h2{color:#34506E}
