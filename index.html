@@ -173,8 +173,11 @@
   #research .card p a, #critiques .card p a, .lead__proto { position: relative; z-index: 2; }
   #more .lead__foot .pills { margin: 0; }
   /* hover clips: a recording of the prototype fades in over the thumbnail while the card is hovered */
-  .hover-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #E9EEF4; opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 1; }
+  .hover-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; background: #fff; border-radius: 14px; opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 1; }
+  .hover-clip--phone { inset: auto; left: 50%; top: 50%; width: auto; height: 94%; aspect-ratio: 370 / 800; transform: translate(-50%, -50%); object-fit: cover; border-radius: 22px; box-shadow: 0 14px 30px -16px rgba(20,30,50,.55); }
   .card.is-playing .hover-clip { opacity: 1; }
+  .card .panel > img.frame__img { transition: opacity .35s ease; }
+  .card.is-playing .panel > img.frame__img { opacity: 0; }
   @media (hover: none), (prefers-reduced-motion: reduce) { .hover-clip { display: none; } }
   .hover-video { width: 100%; height: 100%; object-fit: contain; display: block; }
   /* Beary: same card as the others, full width */
@@ -304,13 +307,13 @@ body::before{opacity:.55!important}
       <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
       <article class="card card--row card--open card--lead">
         <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
-        <div class="panel panel--clear"><img class="frame__img" src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="panel panel--clear"><img class="frame__img" src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul><a class="lead__proto" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></div>
       </article>
       <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a href="work/red-cross.html">American Red Cross</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/rc-scorecard.webp" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"><video class="hover-clip" src="video/rc-hover.mp4" style="background:#fff;object-fit:cover" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/rc-scorecard.webp" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"><video class="hover-clip" src="video/rc-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <ul class="pills" aria-label="Skills"><li>Quantitative UX Research</li></ul>
           </article>
           <article class="card card--row card--open span-6">
@@ -320,12 +323,12 @@ body::before{opacity:.55!important}
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="work/adella.html">Adella</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/ad-roadmap.webp" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/ad-roadmap.webp" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"><video class="hover-clip" src="video/ad-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <ul class="pills" aria-label="Skills"><li>Usability Testing</li><li>Roadmapping</li></ul>
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="work/gym-master.html">Gym Master</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/gm-segments.webp" alt="Two member types side by side, with what each can see in the app" loading="lazy"></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/gm-segments.webp" alt="Two member types side by side, with what each can see in the app" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/gm-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <ul class="pills" aria-label="Skills"><li>Mixed-Methods UX Research</li></ul>
           </article>
       </div>
@@ -348,7 +351,7 @@ body::before{opacity:.55!important}
           </article>
           <article class="card card--row card--open span-4">
             <h3><a href="work/beantown.html">Beantown Baby Diaper Bank</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/bb-thumb.webp" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"><video class="hover-clip" src="video/bb-hover.mp4" style="background:#fff;object-fit:cover;object-position:left top" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="panel panel--clear"><img class="frame__img" src="img/home/bb-thumb.webp" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"><video class="hover-clip" src="video/bb-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>UX Design</li><li>Prototyping</li></ul><a class="lead__proto" href="https://beantown-baby-diaper-bank-proto.webflow.io/" target="_blank" rel="noopener">Try the prototype</a></div>
           </article>
       </div>
