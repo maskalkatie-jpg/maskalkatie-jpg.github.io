@@ -32,4 +32,4 @@ function wrap(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==
 wrap(p);var ws=p.querySelectorAll('.mo-w');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){ws.forEach(function(w){w.classList.add('is-on')});return}
 var t=0;function u(){t=0;var mid=innerHeight*.62;ws.forEach(function(w){w.classList.toggle('is-on',w.getBoundingClientRect().top<mid)})}
-addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})()</script></body></html>
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()})()</script><script src="../js/ripple.js" defer></script></body></html>
