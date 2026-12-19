@@ -257,7 +257,7 @@ body::before{opacity:.55!important}
 footer.site-foot{padding:40px 0;font-size:14px;text-align:center;color:var(--mute,#535D6B);border-top:1px solid rgba(255,255,255,.7)}
 footer.site-foot small{display:block;margin-top:6px;font-size:12px;opacity:.8}
 @media(max-width:700px){.contact-sec{padding:72px 0 48px}.contact-sec .contact{padding:40px 24px}.contact__btns .btn{width:100%}}
-</style><link rel="stylesheet" href="css/theme-h.css?v=5"><style id="frost">/* frosted glass home cards v4 (KT: less rainbow, less gradient, more frosted) (KT ref 2026-12-18: clear liquid-glass folder): thick clear glass, bright rims, iridescent pearl edges and an inner rainbow sheen; the product picture is the only thing that differs */
+</style><link rel="stylesheet" href="css/theme-h.css?v=6"><style id="frost">/* frosted glass home cards v4 (KT: less rainbow, less gradient, more frosted) (KT ref 2026-12-18: clear liquid-glass folder): thick clear glass, bright rims, iridescent pearl edges and an inner rainbow sheen; the product picture is the only thing that differs */
 html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card,html:is([data-theme],*) body #work .card.feature,html:is([data-theme],*) body .card--lead{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.44))!important;-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2);border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.22),inset 0 2px 1px #fff,inset 0 -3px 2px rgba(255,255,255,.85),inset 8px 0 14px -8px rgba(255,255,255,.95),inset -8px 0 16px -8px rgba(255,255,255,.7),inset 0 -26px 34px -26px rgba(255,255,255,.95),inset 0 14px 24px -18px rgba(255,255,255,.9),24px 34px 56px -30px rgba(40,52,80,.45),0 2px 6px -3px rgba(40,52,80,.2)!important}
 /* iridescent rim: a pastel rainbow traced around the glass edge */
 html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card::before,html:is([data-theme],*) body #work .card.feature::before,html:is([data-theme],*) body .card--lead::before{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit;padding:3px;pointer-events:none;z-index:1;opacity:.7!important;background:conic-gradient(from 210deg at 50% 50%,#fff,rgba(246,232,240,.9) 60deg,#fff 120deg,rgba(232,242,250,.9) 200deg,#fff 260deg,rgba(248,242,226,.9) 320deg,#fff)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:blur(.6px)}
@@ -283,6 +283,20 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
 @keyframes beep{0%{transform:scaleY(1);filter:none}3%{transform:scaleY(1.45);filter:brightness(1.35) drop-shadow(0 0 6px rgba(140,106,34,.55))}12%,100%{transform:scaleY(1);filter:none}}
 @keyframes beep-ph{0%{opacity:0;transform:translateX(0)}4%{opacity:1}89%{opacity:1;transform:translateX(560px)}94%,100%{opacity:0;transform:translateX(560px)}}
 @media(prefers-reduced-motion:reduce){.card .beep-svg .b,.card .beep-svg .ph{animation:none!important}}
+</style>
+<style id="swipe">/* Tinder critique card: on hover the profile is swiped away with a pass, a new one slides up, and the missing-feedback question pulses (KT 2026-12-18) */
+.swipe-svg{display:block;width:100%;height:auto}
+.swipe-svg :is(.sw-card,.sw-x,.sw-q){transform-box:fill-box;transform-origin:50% 100%}
+.swipe-svg .sw-x,.swipe-svg .sw-q{transform-origin:50% 50%}
+.card:is(:hover,:focus-within) .swipe-svg .sw-card{animation:sw-card 3.6s cubic-bezier(.4,0,.2,1) infinite}
+.card:is(:hover,:focus-within) .swipe-svg .sw-x{animation:sw-x 3.6s ease infinite}
+.card:is(:hover,:focus-within) .swipe-svg .sw-stamp{animation:sw-stamp 3.6s ease infinite}
+.card:is(:hover,:focus-within) .swipe-svg .sw-q{animation:sw-q 3.6s ease infinite}
+@keyframes sw-card{0%,12%{transform:none;opacity:1}22%{transform:translateX(-14px) rotate(-3deg);opacity:1}42%{transform:translateX(-300px) rotate(-22deg);opacity:0}48%{transform:translateY(18px) scale(.9);opacity:0}64%,100%{transform:none;opacity:1}}
+@keyframes sw-x{0%,10%,30%,100%{transform:none}18%{transform:scale(1.25)}}
+@keyframes sw-stamp{0%,14%{opacity:0}22%,38%{opacity:1}44%,100%{opacity:0}}
+@keyframes sw-q{0%,44%,80%,100%{transform:none}54%{transform:scale(1.06)}64%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.card .swipe-svg *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -438,7 +452,7 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
             <p><b>Product takeaway:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p>
             <p class="t-small muted">Product critique · Consumer app</p>
             <p><a class="link" href="docs/review-tinder.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/res-tinder.webp" alt="A dating profile card with a missing-feedback note" loading="lazy"></div>
+            <div class="panel panel--clear"><svg class="swipe-svg" viewBox="0 0 720 405" role="img" aria-label="A dating profile card with a missing-feedback note"><g font-family="Inter,sans-serif"><rect x="120" y="60" width="190" height="270" rx="18" fill="#fff" transform="rotate(-8 215 195)" stroke="#e4e4e5"/><g class="sw-card"><rect x="170" y="50" width="190" height="270" rx="18" fill="#fff" stroke="#e4e4e5"/><rect x="188" y="68" width="154" height="150" rx="12" fill="#d6dce2"/><circle cx="265" cy="128" r="30" fill="#b8c2cc"/><rect x="225" y="165" width="80" height="40" rx="20" fill="#b8c2cc"/><rect x="188" y="232" width="100" height="10" rx="5" fill="#e4e4e5"/><rect x="188" y="250" width="70" height="10" rx="5" fill="#e4e4e5"/><g class="sw-x"><circle cx="215" cy="290" r="18" fill="#fff" stroke="#d9534f" stroke-width="2"/><text x="215" y="296" text-anchor="middle" font-size="18" fill="#d9534f">✕</text></g><circle cx="315" cy="290" r="18" fill="#fff" stroke="#34506E" stroke-width="2"/><text x="315" y="297" text-anchor="middle" font-size="18" fill="#34506E">♥</text><g class="sw-stamp" opacity="0"><rect x="262" y="78" width="72" height="32" rx="6" fill="none" stroke="#d9534f" stroke-width="3" transform="rotate(12 298 94)"/><text x="298" y="101" text-anchor="middle" font-size="16" font-weight="800" fill="#d9534f" letter-spacing="1.5" transform="rotate(12 298 94)">PASS</text></g></g><g class="sw-q"><rect x="400" y="95" width="270" height="120" rx="16" fill="#34506E"/><path d="M400 160 L378 172 L400 178 Z" fill="#34506E"/><text x="420" y="146" fill="#fff" font-size="20" font-weight="700">Which photo do</text><text x="420" y="174" fill="#fff" font-size="20" font-weight="700">people pass on?</text></g><text x="400" y="255" fill="#4A5563" font-size="14">Users can see they aren't matching,</text><text x="400" y="275" fill="#4A5563" font-size="14">but not why, so they can't adjust.</text></g></svg></div>
           </article>
       </div>
     </div>

@@ -75,3 +75,9 @@ html[data-theme="h"] .nav a.nav-cta:active{transform:translateY(1px)}
 @media(max-width:760px){html[data-theme="h"] .nav .wrap{display:flex!important;justify-content:space-between;gap:12px}html[data-theme="h"] .nav a.nav-cta{display:none}}
 /* hero phrase: gold on each word too, so it rises in with the rest of the line instead of popping in at the end */
 html[data-theme="h"] #hero-h em .m-w__in{background:linear-gradient(100deg,#7E5E1C,#B38A3A 50%,#8C6A22);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#8C6A22}
+/* About: My story moved to the top, under the header (KT 2026-12-18); Skills & tools runs full width below the journey */
+html[data-theme="h"] #story .story{display:grid;grid-template-columns:1fr 1.7fr;gap:64px;align-items:start}
+html[data-theme="h"] #story .story__text p{color:#3E4352;font-size:18px;line-height:1.65;margin:0 0 18px;max-width:64ch}
+html[data-theme="h"] #about .about{display:block!important}
+html[data-theme="h"] #about .skillgroups{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:900px){html[data-theme="h"] #story .story{grid-template-columns:1fr;gap:16px}html[data-theme="h"] #about .skillgroups{grid-template-columns:1fr}}
