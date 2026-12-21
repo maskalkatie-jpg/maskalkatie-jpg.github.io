@@ -119,3 +119,5 @@ html[data-theme] body .cs .glance .hx4{font-size:15px!important;letter-spacing:0
 html[data-theme] .trade .trade-kind{display:inline-block;margin:0 0 10px;padding:3px 11px;border-radius:999px;font:600 12px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em}
 html[data-theme] .trade .trade-kind--product{background:#E4ECF6;color:#2B4A72;border:1px solid #C3D3E8}
 html[data-theme] .trade .trade-kind--process{background:#F6EEDC;color:#7A5A1C;border:1px solid #E6D3A8}
+/* phone menu: a blur on the header traps the fixed menu sheet inside the 56px bar, so drop it while open */
+html[data-theme] .nav.is-open,html[data-theme] .nav.is-open .nav__bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#EEF2F6!important}
