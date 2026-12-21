@@ -121,3 +121,8 @@ html[data-theme] .trade .trade-kind--product{background:#E4ECF6;color:#2B4A72;bo
 html[data-theme] .trade .trade-kind--process{background:#F6EEDC;color:#7A5A1C;border:1px solid #E6D3A8}
 /* phone menu: a blur on the header traps the fixed menu sheet inside the 56px bar, so drop it while open */
 html[data-theme] .nav.is-open,html[data-theme] .nav.is-open .nav__bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#EEF2F6!important}
+/* home header: one bar only (the inner row had its own fill and line, and was taller than the bar) */
+html[data-theme] .nav .nav__bar{height:var(--nav,56px)!important;background:none!important;border-bottom:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+/* phone hero: let the glass fill the whole width instead of stopping in a hard edge */
+@media (max-width:700px){html[data-theme="h"] body main>.hero.hero--forest{background-size:cover,auto,auto!important;background-position:62% 50%,0 0,0 0!important}}
+html[data-theme] .nav.is-open{border-bottom-color:transparent!important;box-shadow:none!important}
