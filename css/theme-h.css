@@ -126,3 +126,8 @@ html[data-theme] .nav .nav__bar{height:var(--nav,56px)!important;background:none
 /* phone hero: let the glass fill the whole width instead of stopping in a hard edge */
 @media (max-width:700px){html[data-theme="h"] body main>.hero.hero--forest{background-size:cover,auto,auto!important;background-position:62% 50%,0 0,0 0!important}}
 html[data-theme] .nav.is-open{border-bottom-color:transparent!important;box-shadow:none!important}
+/* full documents: jump link in the header, box at the end of the story */
+html[data-theme] .docjump{margin:22px 0 0}
+html[data-theme] .docjump a{font-size:15px;font-weight:500;text-decoration:none}
+html[data-theme] .docjump a:hover{color:#34506E}
+html[data-theme] #documents{margin-top:24px;scroll-margin-top:90px}
