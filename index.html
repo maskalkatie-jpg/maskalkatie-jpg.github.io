@@ -257,7 +257,23 @@ body::before{opacity:.55!important}
 footer.site-foot{padding:40px 0;font-size:14px;text-align:center;color:var(--mute,#535D6B);border-top:1px solid rgba(255,255,255,.7)}
 footer.site-foot small{display:block;margin-top:6px;font-size:12px;opacity:.8}
 @media(max-width:700px){.contact-sec{padding:72px 0 48px}.contact-sec .contact{padding:40px 24px}.contact__btns .btn{width:100%}}
-</style><link rel="stylesheet" href="css/theme-h.css?v=7"><style id="frost">/* frosted glass home cards v4 (KT: less rainbow, less gradient, more frosted) (KT ref 2026-12-18: clear liquid-glass folder): thick clear glass, bright rims, iridescent pearl edges and an inner rainbow sheen; the product picture is the only thing that differs */
+</style><link rel="stylesheet" href="css/theme-h.css?v=8"><style id="hero-row">@media (min-width:900px){html body .hero .hero-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:48px;margin-top:clamp(28px,3vw,44px)}html body .hero .hero-row .hero-sub{margin:0!important;max-width:46ch}html body .hero .hero-row .hero-forest__btns{margin:0!important;flex:none;justify-content:flex-end}}</style>
+<style id="hero-wide">html body #hero-h#hero-h{max-width:none!important;font-size:clamp(34px,4vw,60px)!important;text-wrap:pretty!important}</style><style id="recruit">/* 2026-12-19 recruiter pass: hero subhead, industry impact line, compact More projects */
+.hero--forest h1{margin-bottom:22px}
+.hero-sub{margin-top:-8px!important;font-size:clamp(17px,1.5vw,21px);line-height:1.5;max-width:46ch;margin:0 0 34px;color:#3E4A5A}
+#industry .card .card__impact{margin:10px 2px 0;font-size:15px;line-height:1.5;color:#3E4A5A}
+#more .panel{--p-h:150px}
+#more .grid>.card{gap:8px;padding:12px 12px 14px}
+#more .grid>.card h3{font-size:19px}
+@media(max-width:639px){#more .panel{--p-h:130px}}
+.cft{display:grid;gap:10px;margin:6px 0 14px}
+.cft div{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:baseline}
+.cft dt{font-size:13px;font-weight:600;color:#5A7491}
+.cft dd{margin:0;font-size:15px;line-height:1.5;color:#3E4A5A}
+@media(max-width:520px){.cft div{grid-template-columns:1fr;gap:2px}}
+footer .colophon{margin:10px auto 0;max-width:720px;padding:0 24px;font-size:12px;line-height:1.5;color:#7A8492;text-align:center}
+footer .colophon a{color:inherit}
+</style><style id="frost">/* frosted glass home cards v4 (KT: less rainbow, less gradient, more frosted) (KT ref 2026-12-18: clear liquid-glass folder): thick clear glass, bright rims, iridescent pearl edges and an inner rainbow sheen; the product picture is the only thing that differs */
 html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card,html:is([data-theme],*) body #work .card.feature,html:is([data-theme],*) body .card--lead{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.44))!important;-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2);border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.22),inset 0 2px 1px #fff,inset 0 -3px 2px rgba(255,255,255,.85),inset 8px 0 14px -8px rgba(255,255,255,.95),inset -8px 0 16px -8px rgba(255,255,255,.7),inset 0 -26px 34px -26px rgba(255,255,255,.95),inset 0 14px 24px -18px rgba(255,255,255,.9),24px 34px 56px -30px rgba(40,52,80,.45),0 2px 6px -3px rgba(40,52,80,.2)!important}
 /* iridescent rim: a pastel rainbow traced around the glass edge */
 html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card::before,html:is([data-theme],*) body #work .card.feature::before,html:is([data-theme],*) body .card--lead::before{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit;padding:3px;pointer-events:none;z-index:1;opacity:.7!important;background:conic-gradient(from 210deg at 50% 50%,#fff,rgba(246,232,240,.9) 60deg,#fff 120deg,rgba(232,242,250,.9) 200deg,#fff 260deg,rgba(248,242,226,.9) 320deg,#fff)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:blur(.6px)}
@@ -327,7 +343,10 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
   <section class="hero hero--forest" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <h1 id="hero-h">Hi, I&#39;m Katie, a <em>systems-minded</em> technical product manager building products people trust.</h1>
-      <div class="hero-forest__btns"><a class="hf-btn hf-btn--rose" href="#industry">See my work</a><a class="hf-btn hf-btn--ghost" href="about.html">About me</a></div>
+      <div class="hero-row">
+      <p class="hero-sub">Eight years across medical devices and aerospace: requirements, human factors and applied AI for regulated hardware and software.</p>
+      <div class="hero-forest__btns"><a class="hf-btn hf-btn--rose" href="#industry">See my work</a><a class="hf-btn hf-btn--ghost" href="about.html">About me</a><a class="hf-btn hf-btn--ghost" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+      </div>
     </div>
   </section>
 
@@ -339,16 +358,19 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
             <h3><a href="work/kestra.html">Kestra Medical Technologies</a></h3>
             <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-kestra-thumb.jpg" alt="A patient wearing the Kestra ASSURE defibrillator beside its app screens" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Technical Product Management</li></ul>
+            <p class="card__impact">Leading requirements for the ASSURE patient app and new integrations like Biobeat blood pressure monitoring.</p>
           </article>
           <article class="card card--row card--open span-4">
             <h3><a href="work/boeing.html">Boeing</a></h3>
             <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-boeing-factory.jpg" alt="Boeing 777X aircraft on the Everett factory floor" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Program Integration</li><li>Process Improvement</li></ul>
+            <p class="card__impact">Led 30 subsystem teams across 2,000+ requirements and cut 3 months from 777&#8209;8F development.</p>
           </article>
           <article class="card card--row card--open span-4">
             <h3><a href="work/solta.html">Solta Medical</a></h3>
             <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-solta-products.jpg" alt="Solta Medical aesthetic laser systems" loading="lazy"></div>
             <ul class="pills" aria-label="Skills"><li>Human Factors</li><li>Requirements Engineering</li></ul>
+            <p class="card__impact">Scaled the device interface from 21 to 31 languages for an EU MDR submission, and cut verification errors 12%.</p>
           </article>
       </div>
     </div>
@@ -356,7 +378,7 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
 
   <section class="section" id="work" aria-labelledby="cases-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="cases-h">Case studies. <span class="muted">Research, testing and discovery, each turned into a product decision.</span></h2></div>
+      <div class="section-head"><h2 id="cases-h">Case studies</h2><p>Research, testing and discovery, inside and outside regulated walls, each turned into a product decision.</p></div>
       <article class="card card--row card--open card--lead">
         <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
         <div class="panel panel--clear"><img class="frame__img" src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
@@ -389,7 +411,7 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
 
   <section class="section" id="more" aria-labelledby="more-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="more-h">More projects</h2><p>Prioritization, expert review and a nonprofit website.</p></div>
+      <div class="section-head"><h2 id="more-h">More projects</h2><p>Prioritization, expert review and a nonprofit website: practice with feedback loops and information architecture outside regulated walls.</p></div>
       <div class="grid">
           <article class="card card--row card--open span-4">
             <h3><a href="work/bentleysafe.html">BentleySafe</a></h3>
@@ -416,7 +438,7 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
       <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a href="docs/research-paper.pdf" target="_blank" rel="noopener">Can we replace human connection with technology?</a></h3>
-            <p class="t-small">A review of a 2018 experiment on self-disclosure to chatbots. People who believed they were talking to a chatbot got the same emotional, relational and psychological benefits as people who believed they were talking to a person.</p>
+            <dl class="cft"><div><dt>Constraint</dt><dd>A single 2018 lab experiment, where people were told they were talking to either a chatbot or a person.</dd></div><div><dt>Finding</dt><dd>Believing it was a chatbot didn’t reduce the emotional, relational or psychological benefits of opening up.</dd></div><div><dt>Trade-off</dt><dd>Passing as human isn’t worth the deception: the benefit comes from the quality of the conversation, so a bot can be honest about what it is.</dd></div></dl>
             <p><b>Product takeaway:</b> Turning a study into design rules for conversational AI: invest in conversation quality, and be open that it&#39;s a bot.</p>
             <p class="t-small muted">Critical review · Conversational AI</p>
             <p><a class="link" href="docs/research-paper.pdf" target="_blank" rel="noopener">View presentation (PDF)</a></p>
@@ -424,7 +446,7 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="docs/research-driving.pdf" target="_blank" rel="noopener">Driving simulators: does feeling real make a skill transfer?</a></h3>
-            <p class="t-small">Simulators are now highly immersive, but there&#39;s no strong evidence that simulator training reduces crashes for new drivers. Sweden&#39;s skid-track training at first increased accidents through overconfidence.</p>
+            <dl class="cft"><div><dt>Constraint</dt><dd>Simulators are now highly immersive, but the outcome that matters is fewer crashes for new drivers.</dd></div><div><dt>Finding</dt><dd>There’s no strong evidence that simulator training reduces crashes. Sweden’s skid-track training at first increased accidents through overconfidence.</dd></div><div><dt>Trade-off</dt><dd>More realism can build confidence faster than skill, so judge training by changed behavior, not by how real it feels.</dd></div></dl>
             <p><b>Product takeaway:</b> Separating how real an experience feels from whether it changes behavior, the same gap as engagement metrics vs. outcomes.</p>
             <p class="t-small muted">Research synthesis · Simulation</p>
             <p><a class="link" href="docs/research-driving.pdf" target="_blank" rel="noopener">View presentation (PDF)</a></p>
@@ -436,11 +458,11 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
 
   <section class="section" id="critiques" aria-labelledby="critiques-h" style="--hm: 2">
     <div class="wrap">
-      <div class="section-head"><h2 id="critiques-h">Product critiques</h2><p>A shipped product, the research behind how people use it, and a specific fix.</p></div>
+      <div class="section-head"><h2 id="critiques-h">Product critiques</h2><p>A shipped product, the research behind how people use it, and a specific fix, from a medical laser to a dating app.</p></div>
       <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Designing audible alarms for an aesthetic laser</a></h3>
-            <p class="t-small">How the brain sorts sounds before we pay attention to them, applied to the Clear + Brilliant laser. Clinicians watch the patient, not the console, so the beeps are their main speed feedback. The “too fast” warning changes pitch but not volume.</p>
+            <dl class="cft"><div><dt>Constraint</dt><dd>Clinicians watch the patient, not the console, so the beeps are their main speed feedback on the Clear + Brilliant laser.</dd></div><div><dt>Finding</dt><dd>The “too fast” warning changes pitch but not volume, so it’s easy to miss.</dd></div><div><dt>Trade-off</dt><dd>Louder alone grabs attention but adds alarm fatigue, so the fix pairs more volume with a distinct rhythm.</dd></div></dl>
             <p><b>Product takeaway:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p>
             <p class="t-small muted">Product critique · Medical device</p>
             <p><a class="link" href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
@@ -448,7 +470,7 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
           </article>
           <article class="card card--row card--open span-6">
             <h3><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping users make better decisions in Tinder</a></h3>
-            <p class="t-small">How people set goals, check their progress and change strategy, applied to a dating app. Tinder shows how many matches you get, but not why profiles get passed over, and it doesn’t show whether paid boosts work.</p>
+            <dl class="cft"><div><dt>Constraint</dt><dd>Tinder shows how many matches you get, but not why profiles get passed over or whether paid boosts work.</dd></div><div><dt>Finding</dt><dd>Without that feedback, people can’t check their progress or change strategy, which is how good decisions get made.</dd></div><div><dt>Trade-off</dt><dd>AI suggestions could fill the gap, but they should support people’s own judgment rather than replace it.</dd></div></dl>
             <p><b>Product takeaway:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p>
             <p class="t-small muted">Product critique · Consumer app</p>
             <p><a class="link" href="docs/review-tinder.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
@@ -462,9 +484,9 @@ html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50
 <section class="contact-sec" id="contact" aria-labelledby="close-h"><div class="wrap"><div class="contact">
 <h2 id="close-h">Let&#39;s talk</h2>
 <p>I&#39;m looking for product management and technical product management roles, especially in health tech, medical devices and AI-native products.</p>
-<div class="contact__btns"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">maskal.katie@gmail.com</a><a class="btn btn--primary" href="https://www.linkedin.com/in/katie-maskal/" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="contact__btns"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">maskal.katie@gmail.com</a><a class="btn btn--primary" href="https://www.linkedin.com/in/katie-maskal/" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn--primary" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
 </div></div></section>
-<footer class="site-foot"><div class="wrap">&copy; 2026 Katie Maskal &middot; Product management, human factors and UX research<br><small>Boeing factory photograph by SounderBruce, CC BY-SA 4.0</small></div></footer>
+<footer class="site-foot"><div class="wrap">&copy; 2026 Katie Maskal &middot; Product management, human factors and UX research</div><p class="colophon">Credits: Boeing 777X factory photo by SounderBruce, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Kestra and Solta product images from the companies.</p></footer>
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Contact me</a>
 </nav>
@@ -487,5 +509,45 @@ document.querySelectorAll('.hover-video').forEach(function(v){
   card.addEventListener('mouseleave',function(){v.pause();v.currentTime=0});
 });
 </script>
+<!--contact-pop-->
+<style id="contact-pop-css">
+.cp-dlg{border:0;padding:0;background:transparent;max-width:min(500px,calc(100vw - 32px));width:100%;overflow:visible}
+.cp-dlg::backdrop{background:rgba(30,38,51,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cp-card{position:relative;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 24px 60px rgba(30,38,51,.22),inset 0 1px 0 #fff;font-family:Inter,system-ui,sans-serif;color:#1E2633}
+.cp-head{padding:26px 64px 18px 28px;border-bottom:1px solid #E3E8EF}
+.cp-head h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#1E2633}
+.cp-head p{margin:0;font-size:15px;line-height:1.5;color:#535D6B}
+.cp-x{position:absolute;top:18px;right:18px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#1E2633;font-size:22px;line-height:1;cursor:pointer}
+.cp-x:hover{background:#EEF2F6}
+.cp-body{padding:22px 28px 28px;display:flex;flex-direction:column;gap:12px}
+.cp-label{font-size:13px;font-weight:600;color:#535D6B;margin:0 0 -4px}
+.cp-mail{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border:1px solid #D6DEE8;border-radius:14px;background:#fff}
+.cp-mail span{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+.cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.cp-btn:active{transform:translateY(1px)}
+.cp-copy{border:0;background:#1E2633;color:#fff;flex:none}
+.cp-copy:hover{background:#34506E}
+.cp-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cp-row .cp-btn{flex:1 1 auto;white-space:nowrap;padding:0 14px;border:1px solid #D6DEE8;background:#fff;color:#1E2633}
+.cp-row .cp-btn:hover{border-color:#B38A3A;color:#7E5E1C}
+.cp-dlg :focus-visible{outline:2px solid #B38A3A;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.cp-dlg[open] .cp-card{animation:cp-in .22s ease-out}@keyframes cp-in{from{opacity:0;transform:translateY(8px) scale(.98)}}}
+</style>
+<dialog class="cp-dlg" id="contact-pop" aria-labelledby="cp-title">
+<div class="cp-card">
+<div class="cp-head"><h2 id="cp-title">Get in touch</h2><p>I&rsquo;m open to product management and technical product management roles. Email is the fastest way to reach me.</p></div>
+<button class="cp-x" type="button" aria-label="Close" data-cp-close>&times;</button>
+<div class="cp-body">
+<p class="cp-label">Email</p>
+<div class="cp-mail"><span>maskal.katie@gmail.com</span><button class="cp-btn cp-copy" type="button" data-cp-copy autofocus>Copy</button></div>
+<div class="cp-row"><a class="cp-btn" href="mailto:maskal.katie@gmail.com" data-cp-direct>Open email app</a><a class="cp-btn" href="https://www.linkedin.com/in/katie-maskal/" target="_blank" rel="noopener">LinkedIn</a><a class="cp-btn" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+</div></div></dialog>
+<script id="contact-pop-js">(function(){var d=document.getElementById('contact-pop');if(!d||!d.showModal)return;
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="mailto:"]');if(!a||a.hasAttribute('data-cp-direct'))return;e.preventDefault();d.showModal();});
+d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-cp-close]'))d.close();});
+var c=d.querySelector('[data-cp-copy]');c.addEventListener('click',function(){var t='maskal.katie@gmail.com';function ok(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1800)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+function fb(){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(_){}i.remove()}});})();</script>
+<!--/contact-pop-->
 </body>
 </html>
