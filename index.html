@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-theme="h" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katie Maskal: technical product manager for regulated products</title>
 <meta name="description" content="Case studies and industry work from a technical product manager with eight years in medical devices and aerospace.">
 <meta property="og:type" content="website">
@@ -10,529 +10,170 @@
 <meta property="og:description" content="Industry work, case studies and research from eight years in medical devices and aerospace.">
 <meta property="og:image" content="https://maskalkatie-jpg.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F3EC">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f3ea">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<style>
-:root {
-  --p-bg: #f7f3ea; --p-surface: #e0e6d2; --p-ink: #14261c; --p-muted: #5b675c;
-  --p-accent: #2f5d46; --p-accent-ink: #f7f3ea; --p-action: #2f5d46; --p-action-ink: #f7f3ea;
-  --p-inv-bg: #14261c; --p-inv-surface: #213228; --p-inv-ink: #f7f3ea; --p-inv-muted: #999e94;
-  --p-inv-accent: #f7f3ea; --p-inv-accent-ink: #14261c; --p-inv-action: #f7f3ea; --p-inv-action-ink: #14261c;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --font-text: "IBM Plex Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
-  --ly-scale: 0.98;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<style>
-  .km { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #1E3A2C; color: #E7C9A8; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 13px; letter-spacing: .02em; margin-right: 2px; flex: none; }
-  footer .km { background: #E7C9A8; color: #1E3A2C; }
-  /* ===== glossy layer + one hover style for everything clickable ===== */
-  main > .hero.hero--forest { position: relative; overflow: hidden; }
-  main > .hero.hero--forest::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,36,27,.55) 0%, rgba(16,36,27,.25) 45%, rgba(16,36,27,0) 70%); pointer-events: none; }
-  main > .hero.hero--forest::after { content: ""; position: absolute; inset: -20%; background: radial-gradient(40% 30% at 70% 30%, rgba(220,230,222,.18), transparent 70%); animation: gloss-drift 14s ease-in-out infinite alternate; pointer-events: none; }
-  @keyframes gloss-drift { from { transform: translate(-6%, -3%); } to { transform: translate(6%, 4%); } }
-  main > .hero.hero--forest > .wrap { position: relative; z-index: 1; }
-  .hf-btn--rose { background: linear-gradient(180deg, #DA8E80 0%, #C9786A 55%, #B6665A 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.18); }
-  .hf-btn--ghost { backdrop-filter: blur(6px); background: rgba(247,243,234,.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
-  .hf-btn:hover { transform: translateY(-2px); }
-  /* glossy panels: a soft sheen across every picture panel and the Beary card */
-  #work .panel, #more .panel, #research .panel, #critiques .frame, .mo-ph__pic { position: relative; overflow: hidden; }
-  #work .card.feature { position: relative; flex: none; }
-  #work .panel::after, #more .panel::after, #research .panel::after, #critiques .frame::after, #work .card.feature::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.22) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(255,255,255,.35); transition: opacity .3s; }
-  #work .card.feature { background: linear-gradient(160deg, #E8EDDC 0%, #DCE3CD 60%, #D3DCC3 100%); }
-  .btn--primary { background-image: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
-  /* one hover style: title turns rose, picture lifts with a shadow */
-  :is(#work, #more, #research) .card h3 a, .mo-ph__ch h3 a, #critiques .rows__name a, footer a, .nav a:not(.btn):not(.nav__logo) { transition: color .2s; }
-  :is(#work, #more, #research) .card:hover h3 a, #work .feature:hover h3 a, .mo-ph__ch:hover h3 a, .mo-ph__ch h3 a:hover, #critiques .rows li:hover .rows__name a, footer .closing__links a:hover, .nav a:not(.btn):not(.nav__logo):hover { color: #C9786A; }
-  :is(#work, #more, #research) .card .panel, #work .feature, #critiques .frame { transition: transform .25s, box-shadow .25s; }
-  :is(#work, #more, #research) .card:hover .panel, #work .feature:hover, #critiques .grid:hover .frame { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(30,58,44,.12); }
-  #work .feature:hover .feature__img img { transform: scale(1.02); }
-  .feature__img img { transition: transform .3s; }
-  @media (prefers-reduced-motion: reduce) { main > .hero.hero--forest::after { animation: none; } }
-  /* forest hero (client's original style), fills the first screen under the nav */
-  main > .hero.hero--forest { background: #10241B url("img/home/hero-gloss.jpg") 70% center / cover no-repeat; color: #F7F3EA; min-height: 0; height: auto; display: flex; align-items: center; padding: clamp(112px, 12vw, 168px) 0 clamp(56px, 7vw, 104px); }
-  main > .hero.hero--forest > .wrap { flex: none; height: auto; display: block; }
-  .hero--forest h1 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.12; letter-spacing: -0.015em; color: #F7F3EA; max-width: 22ch; margin: 0 0 40px; text-wrap: balance; }
-  .hero--forest h1 em { font-style: normal; color: #E7C9A8; }
-  .hero-forest__btns { display: flex; flex-wrap: wrap; gap: 14px; }
-  .hf-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 500; text-decoration: none; border: 1.5px solid transparent; transition: background .2s, transform .15s; }
-  .hf-btn:active { transform: translateY(1px); }
-  .hf-btn--rose { background: #C9786A; color: #fff; }
-  .hf-btn--rose:hover { background: #B8665A; }
-  .hf-btn--ghost { color: #F7F3EA; border-color: #F7F3EA; }
-  .hf-btn--ghost:hover { background: rgba(247,243,234,.1); }
-  .hf-btn:focus-visible { outline: 2px solid #E7C9A8; outline-offset: 3px; }
-  #work .card.feature { background: var(--p-surface); border-radius: 16px; padding: clamp(24px, 3vw, 44px); }
-  .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; background: var(--p-surface); padding: clamp(20px, 3vw, 40px); margin-bottom: var(--s-6, 24px); }
-  .feature__text { display: flex; flex-direction: column; gap: 12px; }
-  .feature__links { display: flex; gap: 24px; flex-wrap: wrap; }
-  .feature__links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .feature__img img { width: 100%; height: clamp(260px, 30vw, 440px); object-fit: contain; display: block; }
-  @media (max-width: 819px) { .feature { grid-template-columns: 1fr; } }
-  .pills { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .pills li { font-size: 14px; line-height: 1; padding: 8px 14px; border-radius: 999px; background: var(--p-bg); border: 1px solid #c9d2b8; color: var(--p-ink); }
-  #work .grid > .card .pills li { background: var(--p-surface); border-color: transparent; }
-  #more .grid > .card .pills li { background: var(--p-surface); border-color: transparent; }
-  #work .grid > .card { display: flex; flex-direction: column; gap: 10px; }
-  #more .grid > .card { display: flex; flex-direction: column; gap: 10px; }
-  #work .grid > .card h3, #work .grid > .card .pills { margin: 0; }
-  #more .grid > .card h3, #more .grid > .card .pills { margin: 0; }
-  #work .grid { row-gap: 56px; }
-  #work .grid > .card > .panel { margin: 0; }
-  #more .grid > .card > .panel { margin: 0; }
-  #work .grid > .card > h3 a { min-height: 0; }
-  #more .grid > .card > h3 a { min-height: 0; }
-  .feature h3 { font-size: clamp(28px, 3vw, 40px); }
-  #work .panel { --p-h: 286px; }
-  #more .panel { --p-h: 240px; }
-  #work, #more { height: auto; min-height: 0; }
-  #work .card.feature { flex: none; }
-  #research .panel { --p-h: 160px; }
-  #critiques .panel { --p-h: 220px; }
-  @media (max-width: 639px) { #critiques .grid.fill { flex: none; } #critiques .grid.fill > .frame--fill { flex: none; height: 500px; } }
-  @media (max-width: 639px) { #work .panel, #more .panel { --p-h: 180px; } #research .panel { --p-h: 222px; } }
-  @media (min-width: 640px) and (max-width: 1199px) and (orientation: landscape) { #critiques, #research { --h: 2; } #work .panel { --p-h: 160px; } #research .panel { --p-h: 560px; } }
-  #work .panel .frame__img, #research .panel .frame__img, #critiques .frame__img, #more .panel .frame__img { object-fit: contain; }
-  #work .panel, #research .panel, #critiques .frame, #more .panel { background: var(--p-surface); }
-  .card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
-</style>
-<style>
-  /* ===== ice layer (2026-12-17, KT style guide): frosted glass on icy silver, black buttons, Inter throughout ===== */
-  :root { --p-bg: #EEF2F6; --p-surface: #E9EEF4; --p-ink: #1A1F26; --p-muted: #5C6773; --p-accent: #111418; --p-accent-ink: #fff; --p-action: #111418; --p-action-ink: #fff;
-    --font-display: "Inter", system-ui, sans-serif; --font-text: "Inter", system-ui, sans-serif; --display-weight: 500; }
-  html, body { background: radial-gradient(55% 35% at 88% 0%, rgba(207,200,240,.45), transparent 70%), radial-gradient(45% 35% at 0% 30%, rgba(191,224,238,.55), transparent 70%), radial-gradient(45% 35% at 100% 75%, rgba(243,210,222,.35), transparent 70%), #EAEFF4; background-attachment: fixed; }
-  main > section, main > .section { background: transparent; }
-  .nav { background: rgba(238,242,246,.7); backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid rgba(255,255,255,.7); }
-  .km { background: #111418; color: #fff; font-family: "Inter", sans-serif; font-weight: 600; font-size: 12px; }
-  footer .km { background: #111418; color: #fff; }
-  /* hero: words on the icy page, no texture */
-  main > .hero.hero--forest { background: transparent; color: #1A1F26; }
-  main > .hero.hero--forest::before, main > .hero.hero--forest::after { content: none; }
-  .hero--forest h1 { font-family: "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; color: #1A1F26; max-width: 20ch; }
-  .hero--forest h1 em { color: #5A7491; }
-  .hf-btn--rose { background: #111418; color: #fff; box-shadow: 0 8px 20px -10px rgba(17,20,24,.6); }
-  .hf-btn--rose:hover { background: #2A3340; }
-  .hf-btn--ghost { color: #111418; border: 1px solid rgba(255,255,255,.95); background: rgba(255,255,255,.55); backdrop-filter: blur(12px); box-shadow: 0 8px 20px -14px rgba(40,60,90,.4); }
-  .hf-btn--ghost:hover { background: rgba(255,255,255,.85); }
-  .hf-btn:focus-visible { outline: 2px solid #34506E; }
-  /* headings: one sans */
-  main h2, footer h2 { font-family: "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.03em; }
-  main h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.01em; }
-  /* frosted glass cards */
-  :is(#industry, #work, #more) .grid > .card, #work .card.feature, #research .grid > .card, #critiques .grid > .card { background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; padding: 16px 16px 18px; backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); transition: transform .25s, box-shadow .25s; }
-  #work .card.feature { padding: clamp(20px, 2.6vw, 36px); }
-  :is(#industry, #work, #more, #research, #critiques) .grid > .card:hover, #work .card.feature:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -24px rgba(40,60,90,.55); }
-  :is(#industry, #work, #more, #research, #critiques) .card .panel, #work .feature { transform: none !important; }
-  :is(#industry, #work, #more, #research, #critiques) .card:hover .panel { transform: none; box-shadow: none; }
-  :is(#industry, #work, #more) .grid > .card h3 { padding: 0 4px; }
-  :is(#industry, #work, #more) .grid > .card .pills { padding: 0 2px; }
-  #work .panel, #more .panel, #research .panel, #industry .panel, #critiques .frame { background: #E9EEF4; border: 0; box-shadow: none; backdrop-filter: none; border-radius: 14px; }
-  #work .card.feature { background: rgba(255,255,255,.5); }
-  #work .panel::after, #more .panel::after, #research .panel::after, #critiques .frame::after, #work .card.feature::after { content: none; }
-  #critiques .frame { border: 1px solid rgba(255,255,255,.9); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); }
-  .pills li, #work .grid > .card .pills li, #more .grid > .card .pills li, #industry .pills li, #work .card.feature .pills li { background: rgba(255,255,255,.75); border: 1px solid rgba(26,31,38,.08); color: #4A5563; font-size: 13px; padding: 7px 12px; }
-  /* one hover color */
-  :is(#industry, #work, #more, #research, #critiques) .card:hover h3 a, #work .feature:hover h3 a, #critiques .rows li:hover .rows__name a, footer .closing__links a:hover, .nav a:not(.btn):not(.nav__logo):hover { color: #34506E; }
-  .btn--primary { background: #111418; color: #fff; background-image: none; box-shadow: none; }
-  .btn--primary:hover { background: #2A3340; }
-  /* Industry cards */
-  #industry .panel { --p-h: 240px; position: relative; overflow: hidden; }
-  #industry .panel .frame__img { object-fit: cover; width: 100%; height: 100%; transition: transform .4s; }
-  #industry .card:hover .frame__img { transform: scale(1.03); }
-  #industry .grid > .card { display: flex; flex-direction: column; gap: 10px; }
-  #industry .grid > .card h3, #industry .grid > .card .pills, #industry .grid > .card > .panel { margin: 0; }
-  #industry .grid > .card > h3 a { min-height: 0; transition: color .2s; }
-  #industry, #research { height: auto; min-height: 0; }
-  @media (max-width: 639px) { #industry .panel { --p-h: 200px; } #industry .grid { row-gap: 24px; } }
-  #work .card.feature .feature__img img { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 98%); mask-image: linear-gradient(180deg, #000 80%, transparent 98%); }
-  /* closing: frosted, dark text, black button */
-  footer.footer { background: rgba(255,255,255,.35); backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,.8); color: #1A1F26; --p-ink: #1A1F26; --p-muted: #5C6773; }
-  footer.footer h2, footer.footer h3, footer.footer a, footer.footer p, footer.footer span { color: inherit; }
-  footer.footer .footer__col h3, footer.footer .footer__legal { color: #535D6B; }
-  footer.footer .btn--primary { background: #111418; color: #fff; }
-  footer.footer .km { color: #fff !important; }
-  /* whole card opens its page: the title link stretches over the card */
-  :is(#industry, #work, #more, #research, #critiques) .grid > .card, #work .card--lead { position: relative; cursor: pointer; }
-  :is(#industry, #work, #more, #research, #critiques) .card h3 a::after, #work .card--lead h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; z-index: 1; }
-  #research .card p a, #critiques .card p a, .lead__proto { position: relative; z-index: 2; }
-  #more .lead__foot .pills { margin: 0; }
-  /* hover clips: a recording of the prototype fades in over the thumbnail while the card is hovered */
-  .hover-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; background: #fff; border-radius: 14px; opacity: 0; transition: opacity .35s ease; pointer-events: none; z-index: 1; }
-  .hover-clip--phone { inset: auto; left: 50%; top: 50%; width: auto; height: 94%; aspect-ratio: 370 / 800; transform: translate(-50%, -50%); object-fit: cover; border-radius: 22px; box-shadow: 0 14px 30px -16px rgba(20,30,50,.55); }
-  .card.is-playing .hover-clip { opacity: 1; }
-  .card .panel > img.frame__img { transition: opacity .35s ease; }
-  .card.is-playing .panel > img.frame__img { opacity: 0; }
-  @media (hover: none), (prefers-reduced-motion: reduce) { .hover-clip { display: none; } }
-  .hover-video { width: 100%; height: 100%; object-fit: contain; display: block; }
-  /* Beary: same card as the others, full width */
-  #work .card--lead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.9); border-radius: 22px; padding: 16px 16px 18px; backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 14px 36px -24px rgba(40,60,90,.45); transition: transform .25s, box-shadow .25s; }
-  #work .card--lead:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -24px rgba(40,60,90,.55); }
-  #work .card--lead:hover h3 a { color: #34506E; }
-  #work .card--lead h3 { margin: 0; padding: 0 4px; }
-  #work .card--lead h3 a { min-height: 0; }
-  #work .card--lead .panel { --p-h: 400px; margin: 0; background: #E9EEF4; border-radius: 14px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding-top: 24px; }
-  #work .card--lead .panel .frame__img { object-fit: contain; object-position: center bottom; height: 100%; width: 100%; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 99%); mask-image: linear-gradient(180deg, #000 82%, transparent 99%); }
-  .lead__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 2px; }
-  .lead__foot .pills { margin: 0; }
-  .lead__proto { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: #111418; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s; }
-  .lead__proto:hover { background: #2A3340; }
-  @media (max-width: 639px) { #work .card--lead .panel { --p-h: 240px; } }
-  /* background glow layer: fixed behind everything (works on phones too) */
-  html { background: #E8EEF4 !important; } body { background: transparent !important; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42% 32% at 92% 4%,rgba(196,186,240,.62),transparent 70%),radial-gradient(40% 34% at 2% 28%,rgba(170,214,236,.7),transparent 70%),radial-gradient(38% 30% at 96% 62%,rgba(244,196,214,.5),transparent 70%),radial-gradient(36% 30% at 8% 92%,rgba(186,226,214,.55),transparent 70%),radial-gradient(30% 24% at 55% 45%,rgba(214,226,248,.5),transparent 70%),linear-gradient(160deg,#EAF0F7 0%,#E6ECF3 50%,#EDEAF4 100%); }
-  /* no hyphen breaks in headings */
-  h1, h2, h3, .hero--forest h1 { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; word-break: normal; }
-  /* phone: critiques stack cleanly, picture at its own shape */
-  @media (max-width: 639px) {
-    #critiques .rows > li { grid-template-columns: 1fr !important; row-gap: 6px; }
-    #critiques .rows__value { grid-column: 1; grid-row: auto; text-align: left; max-width: none; color: var(--p-muted); font-size: 14px; }
-    #critiques .grid.fill > .frame--fill, #critiques .frame { height: auto !important; aspect-ratio: 16 / 9; flex: none; }
-    #critiques .frame .frame__img { object-fit: contain; }
-  }
-  #critiques { height: auto; min-height: 0; }
-  #critiques .panel { --p-h: 220px; background: #E9EEF4; border-radius: 14px; }
-  #critiques .panel .frame__img { object-fit: contain; }
-  @media (max-width: 639px) { #critiques .panel { --p-h: 200px; } }
-  :is(#research, #critiques) .grid { align-items: stretch; }
-  :is(#research, #critiques) .grid > .card { display: flex !important; flex-direction: column; align-self: stretch; height: auto; }
-  :is(#research, #critiques) .grid > .card > .panel { margin-top: auto !important; flex: none !important; }
-  .km{font-size:0!important;color:transparent!important;background-color:#111418!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7.5' fill='none' stroke='white' stroke-width='1' opacity='.55'/%3E%3Cg stroke='white' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 12V4.5M12 12h7.5M12 12v7.5M12 12H4.5'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='12' cy='12' r='2.7'/%3E%3Ccircle cx='12' cy='4.5' r='1.9'/%3E%3Ccircle cx='19.5' cy='12' r='1.9'/%3E%3Ccircle cx='12' cy='19.5' r='1.9'/%3E%3Ccircle cx='4.5' cy='12' r='1.9'/%3E%3C/g%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:66%!important}
-</style>
-<style id="beary-full">#work .card--lead .panel .frame__img[src*="btd-phones"]{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important;padding:8px 0}#work .card--lead .panel{align-items:center!important;padding-top:0!important;--p-h:460px}@media (max-width:700px){#work .card--lead .panel{--p-h:280px}}</style><style id="gloss-layer">/* gloss layer (soap-bubble sheen) 2026-12-18 */
-:root{--gl-hi:radial-gradient(130% 75% at 14% -12%,rgba(255,255,255,.9),rgba(255,255,255,0) 56%);--gl-iri:linear-gradient(135deg,rgba(255,206,232,.30) 0%,rgba(220,214,255,.22) 38%,rgba(196,230,255,.24) 68%,rgba(198,246,236,.26) 100%);--gl-sh:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(205,195,255,.22),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 16px 38px -26px rgba(40,60,90,.5)}
-:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,
-.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:var(--gl-hi),var(--gl-iri),rgba(255,255,255,.42)!important;border-color:rgba(255,255,255,.95)!important;box-shadow:var(--gl-sh)!important}
-:is(#industry,#work,#more,#research,#critiques) .grid>.card:hover,#work .card.feature:hover,.doclist a:hover{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(205,195,255,.32),inset 0 -14px 26px -18px rgba(140,165,235,.6),0 22px 46px -24px rgba(40,60,90,.55)!important}
-.pills li,.ab-pill,.chips li,.tags li,.chip{background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),linear-gradient(180deg,#E4E8EE 0%,#CDD3DC 55%,#C2C9D3 100%)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,135,160,.35),0 0 0 1px rgba(175,190,235,.55),0 0 6px -1px rgba(210,180,240,.55),0 4px 10px -5px rgba(40,55,80,.45)!important}
-.btn,.btn--primary,.hf-btn--rose,a.btn{background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),linear-gradient(180deg,#2a2f37,#111418 60%,#0b0d10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(150,170,255,.18),0 8px 20px -10px rgba(17,20,24,.6)!important;border-color:transparent!important;color:#fff!important}
-.km{box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 4px rgba(160,170,255,.25),0 3px 8px -3px rgba(17,20,24,.5)}
-.nav,header.site-nav{box-shadow:inset 0 -1px 0 rgba(255,255,255,.9),0 6px 20px -16px rgba(40,60,90,.35)}
-.card .panel,.card--lead .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-/* readability: darker muted text + clearer card edges */
-:root{--mute:#535D6B;--muted:#535D6B;--text-2:#535D6B}
-:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{outline:1px solid rgba(52,80,110,.10);outline-offset:-1px}
-.pills li,.ab-pill,.chip{color:#1A1F26!important}
-/* card separation from background */
-:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead,.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:var(--gl-hi),var(--gl-iri),rgba(255,255,255,.74)!important;outline:1px solid rgba(52,80,110,.16)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(205,195,255,.25),inset 0 -14px 26px -20px rgba(140,165,235,.5),0 1px 2px rgba(30,45,70,.08),0 18px 40px -22px rgba(30,45,70,.38)!important}
-.card .panel,.card--lead .panel{background:#DCE3EC!important;box-shadow:inset 0 1px 2px rgba(30,45,70,.10),inset 0 0 0 1px rgba(52,80,110,.06)!important}
-/* one surface: card = picture area, only the content stands out */
-:is(#industry,#work,#more,#research,#critiques) .grid>.card,#work .card.feature,.card--lead{background:radial-gradient(130% 70% at 14% -14%,rgba(255,255,255,.75),rgba(255,255,255,0) 50%),linear-gradient(135deg,rgba(255,214,236,.18),rgba(214,226,255,.12) 45%,rgba(200,244,240,.16)),#E1E7EF!important}
-.card .panel--clear{background:transparent!important;box-shadow:none!important;outline:0!important;border:0!important;isolation:auto!important}.card .panel--clear::before,.card .panel--clear::after{content:none!important}
-.card .panel--clear video[poster*="dopcuff"],.card .panel--clear img[src*="dopcuff"]{mix-blend-mode:multiply;filter:brightness(1.11) saturate(1.06)}
-/* linked skill chips (About) */
-a.chip--link{text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:transform .2s,box-shadow .2s}
-a.chip--link::after{content:"\2197";font-size:.85em;opacity:.6;transition:opacity .2s,transform .2s}
-a.chip--link:hover{transform:translateY(-2px)}
-a.chip--link:hover::after{opacity:1;transform:translate(1px,-1px)}
-a.chip--link:focus-visible{outline:2px solid #34506E;outline-offset:2px}
-/* case/About panels: whiter, lighter tint */
-.cs .glance,.docs,.doclist a,.kpi,.tree,.steps li,.rcard,.win,.jcards li,.callout,.travel{background:linear-gradient(135deg,rgba(255,214,236,.10),rgba(214,226,255,.07) 50%,rgba(200,244,240,.10)),rgba(255,255,255,.93)!important}
-/* softer, whiter page background */
-html{background:#EFF3F8!important}
-body::before{opacity:.55!important}
-</style><style id="contact-about">/* home contact + footer match the About page (KT 2026-12-18) */
-.contact-sec{padding:120px 0 80px}
-.contact-sec .contact{border-radius:24px;padding:64px;text-align:center}
-.contact-sec .contact h2{font-size:clamp(30px,3vw,40px);margin:0 0 14px}
-.contact-sec .contact p{margin:0 auto 28px;max-width:520px;font-size:18px;line-height:1.55}
-.contact__btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.contact__btns .btn{border-radius:999px!important;min-height:50px;padding:0 24px!important;font-weight:600}
-.contact__btns .m-arrow,.contact__btns .btn::after{display:none!important}
-footer.site-foot{padding:40px 0;font-size:14px;text-align:center;color:var(--mute,#535D6B);border-top:1px solid rgba(255,255,255,.7)}
-footer.site-foot small{display:block;margin-top:6px;font-size:12px;opacity:.8}
-@media(max-width:700px){.contact-sec{padding:72px 0 48px}.contact-sec .contact{padding:40px 24px}.contact__btns .btn{width:100%}}
-</style><link rel="stylesheet" href="css/theme-h.css?v=11"><style id="hero-row">@media (min-width:900px){html body .hero .hero-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:48px;margin-top:clamp(28px,3vw,44px)}html body .hero .hero-row .hero-sub{margin:0!important;max-width:46ch}html body .hero .hero-row .hero-forest__btns{margin:0!important;flex:none;justify-content:flex-end}}</style>
-<style id="hero-wide">html body #hero-h#hero-h{max-width:none!important;font-size:clamp(34px,4vw,60px)!important;text-wrap:pretty!important}</style><style id="recruit">/* 2026-12-19 recruiter pass: hero subhead, industry impact line, compact More projects */
-.hero--forest h1{margin-bottom:22px}
-.hero-sub{margin-top:-8px!important;font-size:clamp(17px,1.5vw,21px);line-height:1.5;max-width:46ch;margin:0 0 34px;color:#3E4A5A}
-#industry .card .card__impact{margin:10px 2px 0;font-size:15px;line-height:1.5;color:#3E4A5A}
-#more .panel{--p-h:150px}
-#more .grid>.card{gap:8px;padding:12px 12px 14px}
-#more .grid>.card h3{font-size:19px}
-@media(max-width:639px){#more .panel{--p-h:130px}}
-.cft{display:grid;gap:10px;margin:6px 0 14px}
-.cft div{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:baseline}
-.cft dt{font-size:13px;font-weight:600;color:#5A7491}
-.cft dd{margin:0;font-size:15px;line-height:1.5;color:#3E4A5A}
-@media(max-width:520px){.cft div{grid-template-columns:1fr;gap:2px}}
-footer .colophon{margin:10px auto 0;max-width:720px;padding:0 24px;font-size:12px;line-height:1.5;color:#7A8492;text-align:center}
-footer .colophon a{color:inherit}
-</style><style id="frost">/* frosted glass home cards v4 (KT: less rainbow, less gradient, more frosted) (KT ref 2026-12-18: clear liquid-glass folder): thick clear glass, bright rims, iridescent pearl edges and an inner rainbow sheen; the product picture is the only thing that differs */
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card,html:is([data-theme],*) body #work .card.feature,html:is([data-theme],*) body .card--lead{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.44))!important;-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2);border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.22),inset 0 2px 1px #fff,inset 0 -3px 2px rgba(255,255,255,.85),inset 8px 0 14px -8px rgba(255,255,255,.95),inset -8px 0 16px -8px rgba(255,255,255,.7),inset 0 -26px 34px -26px rgba(255,255,255,.95),inset 0 14px 24px -18px rgba(255,255,255,.9),24px 34px 56px -30px rgba(40,52,80,.45),0 2px 6px -3px rgba(40,52,80,.2)!important}
-/* iridescent rim: a pastel rainbow traced around the glass edge */
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card::before,html:is([data-theme],*) body #work .card.feature::before,html:is([data-theme],*) body .card--lead::before{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit;padding:3px;pointer-events:none;z-index:1;opacity:.7!important;background:conic-gradient(from 210deg at 50% 50%,#fff,rgba(246,232,240,.9) 60deg,#fff 120deg,rgba(232,242,250,.9) 200deg,#fff 260deg,rgba(248,242,226,.9) 320deg,#fff)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);filter:blur(.6px)}
-/* inner rainbow sheen behind the content, like light bending through the glass */
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .grid>.card::after,html:is([data-theme],*) body #work .card.feature::after,html:is([data-theme],*) body .card--lead::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(70% 45% at 30% 0%,rgba(255,255,255,.7),transparent 70%)}
-html:is([data-theme],*) body .card .panel,html:is([data-theme],*) body .card .panel--clear{background:transparent!important;box-shadow:none!important;border:0!important}
-html:is([data-theme],*) body .card .panel::before,html:is([data-theme],*) body .card .panel::after{display:none!important}
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques) .card h3{color:#14161C!important}
-/* hero glass carried down the page (KT 2026-12-18): same silver-blue gradient and soft glass strands behind each section, alternating sides */
-html:is([data-theme],*) body{background:linear-gradient(180deg,#E6EDF4,#DCE6EF 40%,#E3EAF2)!important}
-html:is([data-theme],*) body::before{opacity:.35!important}
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques){position:relative;isolation:isolate}
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques)::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);background:radial-gradient(40% 50% at 15% 35%,rgba(255,255,255,.75),transparent 70%),linear-gradient(160deg,#EDF2F7 0%,#DCE6EF 55%,#CCDAE7 100%)}
-html:is([data-theme],*) body :is(#industry,#work,#more,#research,#critiques)::after{content:"";position:absolute;top:0;bottom:0;right:calc(50% - 50vw);width:min(60vw,880px);z-index:-1;pointer-events:none;opacity:.75;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAwIDEwMDAiPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJnbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIuNTUiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9Ii4wOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ2QiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNFOEQzOUMiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNFOEQzOUMiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iI0Y2RUJDQiIgc3RvcC1vcGFjaXR5PSIuNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0U4RDM5QyIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPGZpbHRlciBpZD0icyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNDAiLz48L2ZpbHRlcj48ZmlsdGVyIGlkPSJtIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI2Ii8+PC9maWx0ZXI+PGZpbHRlciBpZD0idCI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iLjgiLz48L2ZpbHRlcj48L2RlZnM+CjxlbGxpcHNlIGN4PSI5MDAiIGN5PSI0MjAiIHJ4PSIzNjAiIHJ5PSIyMjAiIGZpbGw9IiNGRkZGRkYiIG9wYWNpdHk9Ii41NSIgZmlsdGVyPSJ1cmwoI3MpIi8+CjxlbGxpcHNlIGN4PSIxMDUwIiBjeT0iNzIwIiByeD0iMzAwIiByeT0iMTQwIiBmaWxsPSIjRjNFNkMyIiBvcGFjaXR5PSIuNDUiIGZpbHRlcj0idXJsKCNzKSIvPgo8cGF0aCBkPSJNMzgwIDEwMDAgQyA1NjAgNzgwLCA3MDAgNjAwLCA5MDAgNDcwIFMgMTIwMCAyNjAsIDE0MDAgMjMwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ2wpIiBzdHJva2Utd2lkdGg9IjcwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii41NSIgZmlsdGVyPSJ1cmwoI20pIi8+CjxwYXRoIGQ9Ik0zODAgMTAwMCBDIDU2MCA3ODAsIDcwMCA2MDAsIDkwMCA0NzAgUyAxMjAwIDI2MCwgMTQwMCAyMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9Ii44IiBmaWx0ZXI9InVybCgjdCkiLz4KPHBhdGggZD0iTTQ2MCAxMDAwIEMgNjQwIDgwMCwgNzgwIDY0MCwgOTYwIDUyMCBTIDEyNDAgMzMwLCAxNDAwIDMxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dsKSIgc3Ryb2tlLXdpZHRoPSI3MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNTUiIGZpbHRlcj0idXJsKCNtKSIvPgo8cGF0aCBkPSJNNDYwIDEwMDAgQyA2NDAgODAwLCA3ODAgNjQwLCA5NjAgNTIwIFMgMTI0MCAzMzAsIDE0MDAgMzEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuOCIgZmlsdGVyPSJ1cmwoI3QpIi8+CjxwYXRoIGQ9Ik02MDAgMCBDIDY4MCAyMDAsIDgyMCAzMjAsIDEwMDAgMzYwIFMgMTMwMCA0MjAsIDE0MDAgNTIwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZ2wpIiBzdHJva2Utd2lkdGg9IjcwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii41NSIgZmlsdGVyPSJ1cmwoI20pIi8+CjxwYXRoIGQ9Ik02MDAgMCBDIDY4MCAyMDAsIDgyMCAzMjAsIDEwMDAgMzYwIFMgMTMwMCA0MjAsIDE0MDAgNTIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuOCIgZmlsdGVyPSJ1cmwoI3QpIi8+CjxwYXRoIGQ9Ik03MDAgMTAwMCBDIDg2MCA4NjAsIDEwODAgNzgwLCAxNDAwIDc2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dsKSIgc3Ryb2tlLXdpZHRoPSI3MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNTUiIGZpbHRlcj0idXJsKCNtKSIvPgo8cGF0aCBkPSJNNzAwIDEwMDAgQyA4NjAgODYwLCAxMDgwIDc4MCwgMTQwMCA3NjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9Ii44IiBmaWx0ZXI9InVybCgjdCkiLz4KPHBhdGggZD0iTTQyMCAxMDAwIEMgNjAwIDc5MCwgNzQwIDYyMCwgOTMwIDQ5NSBTIDEyMjAgMjkwLCAxNDAwIDI3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dkKSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWx0ZXI9InVybCgjdCkiLz4KPC9zdmc+") right center/cover no-repeat;-webkit-mask:linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
-html:is([data-theme],*) body :is(#work,#research)::after{right:auto;left:calc(50% - 50vw);transform:scaleX(-1)}
-</style>
-<style id="beep">/* audible alarm card: on hover a playhead sweeps the timeline and each beep pulses as it is reached (KT 2026-12-18) */
-.beep-svg{display:block;width:100%;height:auto}
-.beep-svg .b{transform-box:fill-box;transform-origin:50% 50%}
-.beep-svg .ph{opacity:0}
-.card:is(:hover,:focus-within) .beep-svg .b{animation:beep 3.6s linear var(--d) infinite}
-.card:is(:hover,:focus-within) .beep-svg .ph{animation:beep-ph 3.6s linear infinite}
-@keyframes beep{0%{transform:scaleY(1);filter:none}3%{transform:scaleY(1.45);filter:brightness(1.35) drop-shadow(0 0 6px rgba(140,106,34,.55))}12%,100%{transform:scaleY(1);filter:none}}
-@keyframes beep-ph{0%{opacity:0;transform:translateX(0)}4%{opacity:1}89%{opacity:1;transform:translateX(560px)}94%,100%{opacity:0;transform:translateX(560px)}}
-@media(prefers-reduced-motion:reduce){.card .beep-svg .b,.card .beep-svg .ph{animation:none!important}}
-</style>
-<style id="swipe">/* Tinder critique card: on hover the profile is swiped away with a pass, a new one slides up, and the missing-feedback question pulses (KT 2026-12-18) */
-.swipe-svg{display:block;width:100%;height:auto}
-.swipe-svg :is(.sw-card,.sw-x,.sw-q){transform-box:fill-box;transform-origin:50% 100%}
-.swipe-svg .sw-x,.swipe-svg .sw-q{transform-origin:50% 50%}
-.card:is(:hover,:focus-within) .swipe-svg .sw-card{animation:sw-card 3.6s cubic-bezier(.4,0,.2,1) infinite}
-.card:is(:hover,:focus-within) .swipe-svg .sw-x{animation:sw-x 3.6s ease infinite}
-.card:is(:hover,:focus-within) .swipe-svg .sw-stamp{animation:sw-stamp 3.6s ease infinite}
-.card:is(:hover,:focus-within) .swipe-svg .sw-q{animation:sw-q 3.6s ease infinite}
-@keyframes sw-card{0%,12%{transform:none;opacity:1}22%{transform:translateX(-14px) rotate(-3deg);opacity:1}42%{transform:translateX(-300px) rotate(-22deg);opacity:0}48%{transform:translateY(18px) scale(.9);opacity:0}64%,100%{transform:none;opacity:1}}
-@keyframes sw-x{0%,10%,30%,100%{transform:none}18%{transform:scale(1.25)}}
-@keyframes sw-stamp{0%,14%{opacity:0}22%,38%{opacity:1}44%,100%{opacity:0}}
-@keyframes sw-q{0%,44%,80%,100%{transform:none}54%{transform:scale(1.06)}64%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.card .swipe-svg *{animation:none!important}}
-</style>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=1">
 </head>
 <body>
-<!-- type: service (a person hired: technical product manager)
-     deal: hero statement (client asked for words only; was split), nav nav-centre (nav-mega dealt first, dealt again: four plain words, no menu groups),
-     close close-type (close-photo dealt first, dealt again: no landscape photograph of the client to fill it), footer footer-dark, rhythm space, buttons arrow, mark stack; palette: the client's own (Moss and rose: forest on cream, start.mjs brand), type plex
-     moments: photo-chapters in #industry -->
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="km" aria-hidden="true">KM</span>Katie Maskal</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#industry">Industry</a></div>
-      <div class="nav__item"><a class="nav__link" href="#work">Case studies</a></div>
-      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
-      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Contact me</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
+<a class="skip-link" href="#top">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="#top"><span class="km" aria-hidden="true"></span>Katie Maskal</a>
+<ul><li><a href="#industry">Industry</a></li><li><a href="#work">Case studies</a></li><li><a href="#research">Research</a></li><li><a href="about.html">About</a></li></ul><a class="btn nav-cta" href="mailto:maskal.katie@gmail.com">Contact me</a></div></nav>
+<main id="top">
+
+<header class="hero">
+  <div class="wrap"><div class="hero__text">
+    <h1><span class="hello">Hi, I&rsquo;m Katie.</span> <span class="what"><span class="nw">Systems-minded</span> <br>technical product manager</span></h1>
+    <p class="hero__sub">I bring systems thinking, human factors and applied AI to products people need to trust.</p>
+    <div class="hero__cta"><a class="btn" href="#industry">See my work &rarr;</a><a class="tlink" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a></div>
+    <p class="hero__creds">8 years &middot; Medical devices &middot; Aerospace &middot; Applied AI</p>
+  </div></div>
+  <div class="hero__pic"><div class="hero__hills"></div><img class="hero__me" src="img/portrait-hero.webp" width="912" height="1182" alt="Katie Maskal, smiling"></div>
 </header>
 
-<main id="top">
-  <section class="hero hero--forest" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <h1 id="hero-h">Hi, I&#39;m Katie, a <em>systems-minded</em> technical product manager building products people trust.</h1>
-      <div class="hero-row">
-      <p class="hero-sub">Eight years across medical devices and aerospace: requirements, human factors and applied AI for regulated hardware and software.</p>
-      <div class="hero-forest__btns"><a class="hf-btn hf-btn--rose" href="#industry">See my work</a><a class="hf-btn hf-btn--ghost" href="about.html">About me</a><a class="hf-btn hf-btn--ghost" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
-      </div>
-    </div>
-  </section>
+<section class="sec sec--line" id="industry" aria-labelledby="industry-h"><div class="wrap">
+<div class="sec__head"><h2 id="industry-h">Industry work</h2><p>Eight years on products where mistakes matter.</p></div>
+<div class="ind">
+<article class="tile">
+  <div class="thumb"><img src="img/home/ind-kestra-thumb.jpg" alt="A patient wearing the Kestra ASSURE defibrillator beside its app screens" style="object-position:50% 20%"></div>
+  <h3><a href="work/kestra.html">Kestra Medical Technologies</a></h3>
+  <ul class="tags" aria-label="Skills"><li>Technical product management</li></ul>
+  <dl class="nums"><div><dt>App platforms, iOS and Android</dt><dd>2</dd></div><div><dt>Functions on one roadmap</dt><dd>3</dd></div><div><dt>Field data sets what we test</dt><dd>FDA</dd></div></dl>
+  <p class="go" aria-hidden="true">View my work &rarr;</p>
+</article>
+<article class="tile">
+  <div class="thumb"><img src="img/home/ind-boeing-factory.jpg" alt="Boeing 777X aircraft on the Everett factory floor" style="object-position:50% 60%"></div>
+  <h3><a href="work/boeing.html">Boeing</a></h3>
+  <ul class="tags" aria-label="Skills"><li>Program integration</li><li>Process improvement</li></ul>
+  <dl class="nums"><div><dt>Subsystem teams led</dt><dd>30</dd></div><div><dt>Requirements</dt><dd>2,000+</dd></div><div><dt>Cut from 777&#8209;8F development</dt><dd>3 mo.</dd></div></dl>
+  <p class="go" aria-hidden="true">View my work &rarr;</p>
+</article>
+<article class="tile">
+  <div class="thumb"><img src="img/home/ind-solta-products.jpg" alt="Three Solta Medical aesthetic laser systems" style="object-position:50% 50%"></div>
+  <h3><a href="work/solta.html">Solta Medical</a></h3>
+  <ul class="tags" aria-label="Skills"><li>Human factors</li><li>Requirements engineering</li></ul>
+  <dl class="nums"><div><dt>Fewer user errors in verification</dt><dd>12%</dd></div><div><dt>Interface languages</dt><dd>21&#8202;&rarr;&#8202;31</dd></div><div><dt>Device lines fully traced</dt><dd>2</dd></div></dl>
+  <p class="go" aria-hidden="true">View my work &rarr;</p>
+</article>
+</div></div></section>
 
-  <section class="section" id="industry" aria-labelledby="industry-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="industry-h">Industry work</h2><p>Three roles at Kestra, Boeing and Solta, from human factors and requirements to technical product management.</p></div>
-      <div class="grid">
-          <article class="card card--row card--open span-4">
-            <h3><a href="work/kestra.html">Kestra Medical Technologies</a></h3>
-            <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-kestra-thumb.jpg" alt="A patient wearing the Kestra ASSURE defibrillator beside its app screens" loading="lazy"></div>
-            <ul class="pills" aria-label="Skills"><li>Technical Product Management</li></ul>
-            <p class="card__impact">Leading requirements for the ASSURE patient app and new integrations like Biobeat blood pressure monitoring.</p>
-          </article>
-          <article class="card card--row card--open span-4">
-            <h3><a href="work/boeing.html">Boeing</a></h3>
-            <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-boeing-factory.jpg" alt="Boeing 777X aircraft on the Everett factory floor" loading="lazy"></div>
-            <ul class="pills" aria-label="Skills"><li>Program Integration</li><li>Process Improvement</li></ul>
-            <p class="card__impact">Led 30 subsystem teams across 2,000+ requirements and cut 3 months from 777&#8209;8F development.</p>
-          </article>
-          <article class="card card--row card--open span-4">
-            <h3><a href="work/solta.html">Solta Medical</a></h3>
-            <div class="panel"><img class="frame__img frame__img--cover" src="img/home/ind-solta-products.jpg" alt="Solta Medical aesthetic laser systems" loading="lazy"></div>
-            <ul class="pills" aria-label="Skills"><li>Human Factors</li><li>Requirements Engineering</li></ul>
-            <p class="card__impact">Scaled the device interface from 21 to 31 languages for an EU MDR submission, and cut verification errors 12%.</p>
-          </article>
-      </div>
-    </div>
-  </section>
+<section class="sec sec--line" id="work" aria-labelledby="cases-h"><div class="wrap">
+<div class="sec__head"><h2 id="cases-h">Case studies</h2><p>Research, testing and discovery, each turned into a product decision.</p></div>
+<article class="tile lead">
+  <div>
+    <ul class="tags" aria-label="Skills"><li>AI product development</li></ul>
+    <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
+    <p class="lead__sum">Helping people newly diagnosed with bipolar disorder understand their mood and energy patterns.</p>
+    <p class="big"><b>27 of 27</b><span>crisis conversations surfaced the 988 line in safety testing</span></p>
+    <div class="lead__links"><span class="go" aria-hidden="true">View case study &rarr;</span><a class="tlink above" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype &#8599;</a></div>
+  </div>
+  <div class="thumb"><img src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+</article>
+<div class="pairs">
+<article class="tile">
+  <ul class="tags" aria-label="Skills"><li>Quantitative UX research</li></ul>
+  <div class="thumb"><img src="img/home/rc-scorecard.webp" alt="Tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"><video class="hover-clip" src="video/rc-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <h3><a href="work/red-cross.html">American Red Cross</a></h3>
+  <p>A 51-person test showed the site needed targeted fixes, not a full rebuild.</p>
+  <p class="go" aria-hidden="true">View case study &rarr;</p>
+</article>
+<article class="tile">
+  <ul class="tags" aria-label="Skills"><li>Product discovery</li><li>Lean UX</li></ul>
+  <div class="thumb"><video class="hover-video" src="video/dopcuff-turntable.mp4" poster="img/home/dopcuff-3d-poster.jpg" muted loop playsinline preload="none" aria-label="The DopCuff blood pressure cuff with its monitor, rotating"></video></div>
+  <h3><a href="work/dopcuff.html">DopCuff</a></h3>
+  <p>$50K raised in pitch competitions for a cuff that reads blood pressure in heart-pump patients.</p>
+  <p class="go" aria-hidden="true">View case study &rarr;</p>
+</article>
+<article class="tile">
+  <ul class="tags" aria-label="Skills"><li>Usability testing</li><li>Roadmapping</li></ul>
+  <div class="thumb"><img src="img/home/ad-roadmap.webp" alt="Findings ranked high, medium and cut" loading="lazy"><video class="hover-clip" src="video/ad-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <h3><a href="work/adella.html">Adella</a></h3>
+  <p>Five user sessions became three high-priority fixes for an orchestra&rsquo;s streaming platform.</p>
+  <p class="go" aria-hidden="true">View case study &rarr;</p>
+</article>
+<article class="tile">
+  <ul class="tags" aria-label="Skills"><li>Mixed-methods UX research</li></ul>
+  <div class="thumb"><img src="img/home/gm-segments.webp" alt="Two member types side by side, with what each can see in the app" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/gm-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <h3><a href="work/gym-master.html">Gym Master</a></h3>
+  <p>Same booking app, two kinds of member, and only one of them could see what they had left.</p>
+  <p class="go" aria-hidden="true">View case study &rarr;</p>
+</article>
+</div></div></section>
 
-  <section class="section" id="work" aria-labelledby="cases-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="cases-h">Case studies</h2><p>Research, testing and discovery, inside and outside regulated walls, each turned into a product decision.</p></div>
-      <article class="card card--row card--open card--lead">
-        <h3><a href="work/beyond-the-diagnosis.html">Beyond the Diagnosis</a></h3>
-        <div class="panel panel--clear"><img class="frame__img" src="img/home/btd-phones-full.webp" alt="Three Beary app screens: the welcome screen, the home summary and the mood and energy map" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/beary-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-        <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>AI Product Development</li></ul><a class="lead__proto" href="demo/bear-with-me/index.html?mode=alex" target="_blank" rel="noopener">Try the prototype</a></div>
-      </article>
-      <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3><a href="work/red-cross.html">American Red Cross</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/rc-scorecard.webp" alt="A tree test scorecard: three tasks improved, three held and two got worse" loading="lazy"><video class="hover-clip" src="video/rc-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <ul class="pills" aria-label="Skills"><li>Quantitative UX Research</li></ul>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="work/dopcuff.html">DopCuff</a></h3>
-            <div class="panel panel--clear"><video class="frame__img hover-video" src="video/dopcuff-turntable.mp4" poster="img/home/dopcuff-3d-poster.jpg" muted loop playsinline preload="none" aria-label="The DopCuff blood pressure cuff with its monitor, rotating"></video></div>
-            <ul class="pills" aria-label="Skills"><li>Product Discovery</li><li>Lean UX</li></ul>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="work/adella.html">Adella</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/ad-roadmap.webp" alt="A roadmap of findings ranked high, medium and cut" loading="lazy"><video class="hover-clip" src="video/ad-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <ul class="pills" aria-label="Skills"><li>Usability Testing</li><li>Roadmapping</li></ul>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="work/gym-master.html">Gym Master</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/gm-segments.webp" alt="Two member types side by side, with what each can see in the app" loading="lazy"><video class="hover-clip hover-clip--phone" src="video/gm-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <ul class="pills" aria-label="Skills"><li>Mixed-Methods UX Research</li></ul>
-          </article>
-      </div>
-    </div>
-  </section>
+<section class="sec sec--line" id="more" aria-labelledby="more-h"><div class="wrap">
+<div class="sec__head"><h2 id="more-h">More projects</h2></div>
+<div class="rows">
+<article class="row">
+  <div class="thumb"><img src="img/home/bs-thumb.webp" alt="Features sorted into build now and later" loading="lazy"></div>
+  <div><h3><a href="work/bentleysafe.html">BentleySafe</a></h3><p>A 26-person survey decided what a campus safety app should build first.</p><ul class="tags" aria-label="Skills"><li>Feature prioritization</li></ul></div>
+  <div class="row__links"><span class="go" aria-hidden="true">View case study &rarr;</span></div>
+</article>
+<article class="row">
+  <div class="thumb"><img src="img/home/rs-thumb.webp" alt="Before and after fixes for the scanner screens" loading="lazy"></div>
+  <div><h3><a href="work/raysecur.html">RaySecur</a></h3><p>44 recommendations for a mail scanner that officers use under pressure.</p><ul class="tags" aria-label="Skills"><li>Heuristic evaluation</li></ul></div>
+  <div class="row__links"><span class="go" aria-hidden="true">View case study &rarr;</span></div>
+</article>
+<article class="row">
+  <div class="thumb"><img src="img/home/bb-thumb.webp" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"><video class="hover-clip" src="video/bb-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div><h3><a href="work/beantown.html">Beantown Baby Diaper Bank</a></h3><p>One nonprofit website that works for both grant funders and community donors.</p><ul class="tags" aria-label="Skills"><li>UX design</li><li>Prototyping</li></ul></div>
+  <div class="row__links"><span class="go" aria-hidden="true">View case study &rarr;</span><a class="tlink above" href="https://beantown-baby-diaper-bank-proto.webflow.io/" target="_blank" rel="noopener">Try the prototype &#8599;</a></div>
+</article>
+</div></div></section>
 
-  <section class="section" id="more" aria-labelledby="more-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="more-h">More projects</h2><p>Prioritization, expert review and a nonprofit website: practice with feedback loops and information architecture outside regulated walls.</p></div>
-      <div class="grid">
-          <article class="card card--row card--open span-4">
-            <h3><a href="work/bentleysafe.html">BentleySafe</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/bs-thumb.webp" alt="Features sorted into build now and later" loading="lazy"></div>
-            <ul class="pills" aria-label="Skills"><li>Feature Prioritization</li></ul>
-          </article>
-          <article class="card card--row card--open span-4">
-            <h3><a href="work/raysecur.html">RaySecur</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/rs-thumb.webp" alt="Before and after fixes for the scanner screens" loading="lazy"></div>
-            <ul class="pills" aria-label="Skills"><li>Heuristic Evaluation</li></ul>
-          </article>
-          <article class="card card--row card--open span-4">
-            <h3><a href="work/beantown.html">Beantown Baby Diaper Bank</a></h3>
-            <div class="panel panel--clear"><img class="frame__img" src="img/home/bb-thumb.webp" alt="Two audiences, grant funders and community donors, on one site" loading="lazy"><video class="hover-clip" src="video/bb-hover.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <div class="lead__foot"><ul class="pills" aria-label="Skills"><li>UX Design</li><li>Prototyping</li></ul><a class="lead__proto" href="https://beantown-baby-diaper-bank-proto.webflow.io/" target="_blank" rel="noopener">Try the prototype</a></div>
-          </article>
-      </div>
-    </div>
-  </section>
+<section class="sec sec--line" id="critiques" aria-labelledby="critiques-h"><div class="wrap">
+<div class="sec__head"><h2 id="critiques-h">Product critiques</h2><p>Two shipped products, and what I&rsquo;d change in each.</p></div>
+<div class="pairs crit">
+<article class="tile">
+  <p class="kind">Medical device</p>
+  <h3><a href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Making laser alarms easier to distinguish</a></h3>
+  <dl class="pts"><div><dt>Constraint</dt><dd>Clinicians rely on sound while watching the patient.</dd></div><div><dt>Finding</dt><dd>A change in pitch alone is easy to miss.</dd></div><div><dt>Trade-off</dt><dd>More volume may add alarm fatigue.</dd></div></dl><p class="take"><small>Product takeaway</small><b>Pair a louder warning with a distinct rhythm.</b></p>
+  <div class="thumb"><svg class="beep-svg" viewBox="0 0 720 405" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Beep patterns for normal and too-fast laser passes"><g font-family="Figtree,sans-serif" font-size="18" fill="#434B4C" font-weight="600"><text x="14" y="125">Normal pace</text><text x="14" y="212">Too fast</text><text x="14" y="230" font-weight="400" font-size="15">(today)</text><text x="14" y="317">Too fast</text><text x="14" y="335" font-weight="400" font-size="15" fill="#B4533F">(proposed)</text></g><g stroke="#C9D3CA"><line x1="140" y1="120" x2="700" y2="120"/><line x1="140" y1="215" x2="700" y2="215"/><line x1="140" y1="320" x2="700" y2="320"/></g><rect class="b" style="--d:0.06s" x="150" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:0.40s" x="210" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:0.74s" x="270" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:1.09s" x="330" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:1.43s" x="390" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:1.77s" x="450" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:2.11s" x="510" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:2.46s" x="570" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:2.80s" x="630" y="100" width="14" height="40" rx="3" fill="#315244"/><rect class="b" style="--d:0.06s" x="150" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:0.26s" x="186" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:0.47s" x="222" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:0.67s" x="258" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:0.88s" x="294" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:1.09s" x="330" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:1.29s" x="366" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:1.50s" x="402" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:1.70s" x="438" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:1.91s" x="474" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:2.11s" x="510" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:2.32s" x="546" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:2.53s" x="582" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:2.73s" x="618" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:2.94s" x="654" y="195" width="22" height="40" rx="3" fill="#8FA59B"/><rect class="b" style="--d:0.06s" x="150" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:0.18s" x="172" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:0.57s" x="240" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:0.70s" x="262" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:1.09s" x="330" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:1.21s" x="352" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:1.60s" x="420" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:1.73s" x="442" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:2.11s" x="510" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:2.24s" x="532" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:2.63s" x="600" y="282" width="14" height="76" rx="3" fill="#B4533F"/><rect class="b" style="--d:2.75s" x="622" y="282" width="14" height="76" rx="3" fill="#B4533F"/><g class="ph"><line x1="140" y1="78" x2="140" y2="372" stroke="#9E7C42" stroke-width="2"/><circle cx="140" cy="78" r="5" fill="#9E7C42"/></g></svg></div>
+  <p class="go" aria-hidden="true">Read the full critique (PDF) &rarr;</p>
+</article>
+<article class="tile">
+  <p class="kind">Consumer app</p>
+  <h3><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping Tinder users make better decisions</a></h3>
+  <dl class="pts"><div><dt>Constraint</dt><dd>People see match counts, not reasons.</dd></div><div><dt>Finding</dt><dd>Without feedback, it&rsquo;s hard to know what to change.</dd></div><div><dt>Trade-off</dt><dd>AI may help, but risks over-reliance.</dd></div></dl><p class="take"><small>Product takeaway</small><b>Show which photos people pass on, and why.</b></p>
+  <div class="thumb"><svg class="swipe-svg" viewBox="0 0 720 405" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A dating profile card with a missing-feedback note"><g font-family="Figtree,sans-serif"><rect x="120" y="60" width="190" height="270" rx="18" fill="#fff" transform="rotate(-8 215 195)" stroke="#DDE3DB"/><g class="sw-card"><rect x="170" y="50" width="190" height="270" rx="18" fill="#fff" stroke="#DDE3DB"/><rect x="188" y="68" width="154" height="150" rx="12" fill="#D5DED5"/><circle cx="265" cy="128" r="30" fill="#A9B8AF"/><rect x="225" y="165" width="80" height="40" rx="20" fill="#A9B8AF"/><rect x="188" y="232" width="100" height="10" rx="5" fill="#DDE3DB"/><rect x="188" y="250" width="70" height="10" rx="5" fill="#DDE3DB"/><g class="sw-x"><circle cx="215" cy="290" r="18" fill="#fff" stroke="#B4533F" stroke-width="2"/><text x="215" y="296" text-anchor="middle" font-size="18" fill="#B4533F">✕</text></g><circle cx="315" cy="290" r="18" fill="#fff" stroke="#315244" stroke-width="2"/><text x="315" y="297" text-anchor="middle" font-size="18" fill="#315244">♥</text><g class="sw-stamp" opacity="0"><rect x="262" y="78" width="72" height="32" rx="6" fill="none" stroke="#B4533F" stroke-width="3" transform="rotate(12 298 94)"/><text x="298" y="101" text-anchor="middle" font-size="16" font-weight="800" fill="#B4533F" letter-spacing="1.5" transform="rotate(12 298 94)">PASS</text></g></g><g class="sw-q"><rect x="400" y="95" width="270" height="120" rx="16" fill="#315244"/><path d="M400 160 L378 172 L400 178 Z" fill="#315244"/><text x="420" y="146" fill="#fff" font-size="20" font-weight="700">Which photo do</text><text x="420" y="174" fill="#fff" font-size="20" font-weight="700">people pass on?</text></g><text x="400" y="255" fill="#434B4C" font-size="17">Users can see they aren't matching,</text><text x="400" y="275" fill="#434B4C" font-size="17">but not why, so they can't adjust.</text></g></svg></div>
+  <p class="go" aria-hidden="true">Read the full critique (PDF) &rarr;</p>
+</article>
+</div></div></section>
 
-  <section class="section" id="research" aria-labelledby="research-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head"><h2 id="research-h">Research &amp; critical reviews</h2><p>Research reviews and product critiques, where I take a study or a shipped product and draw out what it means for product design.</p></div>
-      <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3><a href="docs/research-paper.pdf" target="_blank" rel="noopener">Can we replace human connection with technology?</a></h3>
-            <dl class="cft"><div><dt>Constraint</dt><dd>A single 2018 lab experiment, where people were told they were talking to either a chatbot or a person.</dd></div><div><dt>Finding</dt><dd>Believing it was a chatbot didn’t reduce the emotional, relational or psychological benefits of opening up.</dd></div><div><dt>Trade-off</dt><dd>Passing as human isn’t worth the deception: the benefit comes from the quality of the conversation, so a bot can be honest about what it is.</dd></div></dl>
-            <p><b>Product takeaway:</b> Turning a study into design rules for conversational AI: invest in conversation quality, and be open that it&#39;s a bot.</p>
-            <p class="t-small muted">Critical review · Conversational AI</p>
-            <p><a class="link" href="docs/research-paper.pdf" target="_blank" rel="noopener">View presentation (PDF)</a></p>
-            <div class="panel"><img class="frame__img" src="img/home/res-paper.jpg" alt="The title slide: a chat between a person and a bot" loading="lazy"></div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="docs/research-driving.pdf" target="_blank" rel="noopener">Driving simulators: does feeling real make a skill transfer?</a></h3>
-            <dl class="cft"><div><dt>Constraint</dt><dd>Simulators are now highly immersive, but the outcome that matters is fewer crashes for new drivers.</dd></div><div><dt>Finding</dt><dd>There’s no strong evidence that simulator training reduces crashes. Sweden’s skid-track training at first increased accidents through overconfidence.</dd></div><div><dt>Trade-off</dt><dd>More realism can build confidence faster than skill, so judge training by changed behavior, not by how real it feels.</dd></div></dl>
-            <p><b>Product takeaway:</b> Separating how real an experience feels from whether it changes behavior, the same gap as engagement metrics vs. outcomes.</p>
-            <p class="t-small muted">Research synthesis · Simulation</p>
-            <p><a class="link" href="docs/research-driving.pdf" target="_blank" rel="noopener">View presentation (PDF)</a></p>
-            <div class="panel"><img class="frame__img" src="img/home/res-driving.jpg" alt="A race car seen from a driving simulator" loading="lazy"></div>
-          </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="critiques" aria-labelledby="critiques-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head"><h2 id="critiques-h">Product critiques</h2><p>A shipped product, the research behind how people use it, and a specific fix, from a medical laser to a dating app.</p></div>
-      <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3><a href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Designing audible alarms for an aesthetic laser</a></h3>
-            <dl class="cft"><div><dt>Constraint</dt><dd>Clinicians watch the patient, not the console, so the beeps are their main speed feedback on the Clear + Brilliant laser.</dd></div><div><dt>Finding</dt><dd>The “too fast” warning changes pitch but not volume, so it’s easy to miss.</dd></div><div><dt>Trade-off</dt><dd>Louder alone grabs attention but adds alarm fatigue, so the fix pairs more volume with a distinct rhythm.</dd></div></dl>
-            <p><b>Product takeaway:</b> Tying perception research to FDA and EU MDR alarm expectations, and turning it into a specific fix: make the warning louder, with its own rhythm.</p>
-            <p class="t-small muted">Product critique · Medical device</p>
-            <p><a class="link" href="docs/review-laser-alarms.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
-            <div class="panel panel--clear"><svg class="beep-svg" viewBox="0 0 720 405" role="img" aria-label="Beep patterns for normal and too-fast laser passes"><g font-family="Inter,sans-serif" font-size="15" fill="#4A5563" font-weight="600"><text x="28" y="125">Normal pace</text><text x="28" y="212">Too fast</text><text x="28" y="230" font-weight="400" font-size="12">(today)</text><text x="28" y="317">Too fast</text><text x="28" y="335" font-weight="400" font-size="12" fill="#d9534f">(proposed)</text></g><g stroke="#ccd3db"><line x1="140" y1="120" x2="700" y2="120"/><line x1="140" y1="215" x2="700" y2="215"/><line x1="140" y1="320" x2="700" y2="320"/></g><rect class="b" style="--d:0.06s" x="150" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:0.40s" x="210" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:0.74s" x="270" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:1.09s" x="330" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:1.43s" x="390" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:1.77s" x="450" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:2.11s" x="510" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:2.46s" x="570" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:2.80s" x="630" y="100" width="14" height="40" rx="3" fill="#34506E"/><rect class="b" style="--d:0.06s" x="150" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:0.26s" x="186" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:0.47s" x="222" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:0.67s" x="258" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:0.88s" x="294" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:1.09s" x="330" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:1.29s" x="366" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:1.50s" x="402" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:1.70s" x="438" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:1.91s" x="474" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:2.11s" x="510" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:2.32s" x="546" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:2.53s" x="582" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:2.73s" x="618" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:2.94s" x="654" y="195" width="22" height="40" rx="3" fill="#899aab"/><rect class="b" style="--d:0.06s" x="150" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:0.18s" x="172" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:0.57s" x="240" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:0.70s" x="262" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:1.09s" x="330" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:1.21s" x="352" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:1.60s" x="420" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:1.73s" x="442" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:2.11s" x="510" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:2.24s" x="532" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:2.63s" x="600" y="282" width="14" height="76" rx="3" fill="#d9534f"/><rect class="b" style="--d:2.75s" x="622" y="282" width="14" height="76" rx="3" fill="#d9534f"/><g class="ph"><line x1="140" y1="78" x2="140" y2="372" stroke="#8C6A22" stroke-width="2"/><circle cx="140" cy="78" r="5" fill="#8C6A22"/></g></svg></div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="docs/review-tinder.pdf" target="_blank" rel="noopener">Helping users make better decisions in Tinder</a></h3>
-            <dl class="cft"><div><dt>Constraint</dt><dd>Tinder shows how many matches you get, but not why profiles get passed over or whether paid boosts work.</dd></div><div><dt>Finding</dt><dd>Without that feedback, people can’t check their progress or change strategy, which is how good decisions get made.</dd></div><div><dt>Trade-off</dt><dd>AI suggestions could fill the gap, but they should support people’s own judgment rather than replace it.</dd></div></dl>
-            <p><b>Product takeaway:</b> Finding the feedback loop a product is missing, proposing fixes (which photo people pass on, opt-in reasons), and a view on AI support vs. over-reliance.</p>
-            <p class="t-small muted">Product critique · Consumer app</p>
-            <p><a class="link" href="docs/review-tinder.pdf" target="_blank" rel="noopener">Read the critique (PDF)</a></p>
-            <div class="panel panel--clear"><svg class="swipe-svg" viewBox="0 0 720 405" role="img" aria-label="A dating profile card with a missing-feedback note"><g font-family="Inter,sans-serif"><rect x="120" y="60" width="190" height="270" rx="18" fill="#fff" transform="rotate(-8 215 195)" stroke="#e4e4e5"/><g class="sw-card"><rect x="170" y="50" width="190" height="270" rx="18" fill="#fff" stroke="#e4e4e5"/><rect x="188" y="68" width="154" height="150" rx="12" fill="#d6dce2"/><circle cx="265" cy="128" r="30" fill="#b8c2cc"/><rect x="225" y="165" width="80" height="40" rx="20" fill="#b8c2cc"/><rect x="188" y="232" width="100" height="10" rx="5" fill="#e4e4e5"/><rect x="188" y="250" width="70" height="10" rx="5" fill="#e4e4e5"/><g class="sw-x"><circle cx="215" cy="290" r="18" fill="#fff" stroke="#d9534f" stroke-width="2"/><text x="215" y="296" text-anchor="middle" font-size="18" fill="#d9534f">✕</text></g><circle cx="315" cy="290" r="18" fill="#fff" stroke="#34506E" stroke-width="2"/><text x="315" y="297" text-anchor="middle" font-size="18" fill="#34506E">♥</text><g class="sw-stamp" opacity="0"><rect x="262" y="78" width="72" height="32" rx="6" fill="none" stroke="#d9534f" stroke-width="3" transform="rotate(12 298 94)"/><text x="298" y="101" text-anchor="middle" font-size="16" font-weight="800" fill="#d9534f" letter-spacing="1.5" transform="rotate(12 298 94)">PASS</text></g></g><g class="sw-q"><rect x="400" y="95" width="270" height="120" rx="16" fill="#34506E"/><path d="M400 160 L378 172 L400 178 Z" fill="#34506E"/><text x="420" y="146" fill="#fff" font-size="20" font-weight="700">Which photo do</text><text x="420" y="174" fill="#fff" font-size="20" font-weight="700">people pass on?</text></g><text x="400" y="255" fill="#4A5563" font-size="14">Users can see they aren't matching,</text><text x="400" y="275" fill="#4A5563" font-size="14">but not why, so they can't adjust.</text></g></svg></div>
-          </article>
-      </div>
-    </div>
-  </section>
+<section class="sec sec--line" id="research" aria-labelledby="research-h"><div class="wrap">
+<div class="sec__head"><h2 id="research-h">Research reviews</h2><p>What published studies mean for the products we build.</p></div>
+<article class="study">
+  <div class="thumb"><img src="img/home/res-chat.webp" alt="A chat between a person and a bot" loading="lazy"></div>
+  <div><p class="kind">Conversational AI</p>
+  <h3>Can we replace human connection with technology?</h3>
+  <dl class="pts"><div><dt>Constraint</dt><dd>It rests on one lab study, from 2018.</dd></div><div><dt>Finding</dt><dd>Opening up helped just as much when people thought it was a bot.</dd></div><div><dt>Trade-off</dt><dd>Posing as human isn&rsquo;t worth the deception.</dd></div></dl><p class="take"><small>Product takeaway</small><b>Invest in the conversation, and be open that it&rsquo;s a bot.</b></p>
+  <a class="tlink" href="docs/research-paper.pdf" target="_blank" rel="noopener">See how I got there (PDF) &rarr;</a></div>
+</article>
+<article class="study">
+  <div class="thumb"><img src="img/home/res-track.webp" alt="A race track seen from a driving simulator" loading="lazy"></div>
+  <div><p class="kind">Simulation</p>
+  <h3>Does feeling real make a skill transfer?</h3>
+  <dl class="pts"><div><dt>Constraint</dt><dd>Simulators feel real, but the goal is fewer crashes.</dd></div><div><dt>Finding</dt><dd>There&rsquo;s no strong evidence that they reduce crashes.</dd></div><div><dt>Trade-off</dt><dd>Realism can build confidence faster than skill.</dd></div></dl><p class="take"><small>Product takeaway</small><b>Measure changed behavior, not how real it feels.</b></p>
+  <a class="tlink" href="docs/research-driving.pdf" target="_blank" rel="noopener">See how I got there (PDF) &rarr;</a></div>
+</article>
+</div></section>
 </main>
 
-<section class="contact-sec" id="contact" aria-labelledby="close-h"><div class="wrap"><div class="contact">
-<h2 id="close-h">Let&#39;s talk</h2>
-<p>I&#39;m looking for product management and technical product management roles, especially in health tech, medical devices and AI-native products.</p>
-<div class="contact__btns"><a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">maskal.katie@gmail.com</a><a class="btn btn--primary" href="https://www.linkedin.com/in/katie-maskal/" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn--primary" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
-</div></div></section>
-<footer class="site-foot"><div class="wrap">&copy; 2026 Katie Maskal &middot; Product management, human factors and UX research</div><p class="colophon">Credits: Boeing 777X factory photo by SounderBruce, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Kestra and Solta product images from the companies.</p></footer>
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="mailto:maskal.katie@gmail.com">Contact me</a>
-</nav>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<section class="close" id="contact" aria-labelledby="close-h"><div class="wrap">
+<div><h2 id="close-h">Let&rsquo;s talk</h2><p>I&rsquo;m looking for product management and technical product management roles, especially in health tech, medical devices and AI&#8209;native products.</p></div>
+<div class="btns"><a class="btn" href="mailto:maskal.katie@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/katie-maskal/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="docs/Katie_Maskal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+</div></section>
+<footer><div class="wrap">&copy; 2026 Katie Maskal &middot; Product management, human factors and UX research</div><p class="colophon">Boeing 777X factory photo by SounderBruce, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons. Kestra and Solta product images from the companies.</p></footer>
 <script>
-/* Hover clips: fade a prototype recording over the thumbnail while the card is hovered */
-document.querySelectorAll('.hover-clip').forEach(function(v){
-  var card=v.closest('.card'); if(!card) return;
-  if(!matchMedia('(hover: hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  card.addEventListener('mouseenter',function(){v.currentTime=0;var pr=v.play();if(pr)pr.then(function(){card.classList.add('is-playing')}).catch(function(){})});
-  card.addEventListener('mouseleave',function(){card.classList.remove('is-playing');setTimeout(function(){if(!card.classList.contains('is-playing'))v.pause()},350)});
-});
-/* DopCuff: the turntable video plays only while its card is hovered */
-document.querySelectorAll('.hover-video').forEach(function(v){
-  var card=v.closest('.card'); if(!card) return;
-  if(!matchMedia('(hover: hover)').matches) return;
-  card.addEventListener('mouseenter',function(){v.play().catch(function(){})});
-  card.addEventListener('mouseleave',function(){v.pause();v.currentTime=0});
-});
+/* Recordings play over a thumbnail only while its card is hovered */
+if(matchMedia('(hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.hover-clip,.hover-video').forEach(function(v){
+    var card=v.closest('article'),clip=v.classList.contains('hover-clip');
+    card.addEventListener('mouseenter',function(){if(clip)v.currentTime=0;var p=v.play();if(p)p.then(function(){if(clip&&card.matches(':hover'))card.classList.add('is-playing')}).catch(function(){})});
+    card.addEventListener('mouseleave',function(){card.classList.remove('is-playing');setTimeout(function(){if(!card.matches(':hover'))v.pause()},350)});
+  });
+}
 </script>
 <!--contact-pop-->
-<style id="contact-pop-css">
-.cp-dlg{border:0;padding:0;background:transparent;max-width:min(500px,calc(100vw - 32px));width:100%;overflow:visible}
-.cp-dlg::backdrop{background:rgba(30,38,51,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.cp-card{position:relative;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 24px 60px rgba(30,38,51,.22),inset 0 1px 0 #fff;font-family:Inter,system-ui,sans-serif;color:#1E2633}
-.cp-head{padding:26px 64px 18px 28px;border-bottom:1px solid #E3E8EF}
-.cp-head h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#1E2633}
-.cp-head p{margin:0;font-size:15px;line-height:1.5;color:#535D6B}
-.cp-x{position:absolute;top:18px;right:18px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#1E2633;font-size:22px;line-height:1;cursor:pointer}
-.cp-x:hover{background:#EEF2F6}
-.cp-body{padding:22px 28px 28px;display:flex;flex-direction:column;gap:12px}
-.cp-label{font-size:13px;font-weight:600;color:#535D6B;margin:0 0 -4px}
-.cp-mail{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border:1px solid #D6DEE8;border-radius:14px;background:#fff}
-.cp-mail span{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
-.cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
-.cp-btn:active{transform:translateY(1px)}
-.cp-copy{border:0;background:#1E2633;color:#fff;flex:none}
-.cp-copy:hover{background:#34506E}
-.cp-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.cp-row .cp-btn{flex:1 1 auto;white-space:nowrap;padding:0 14px;border:1px solid #D6DEE8;background:#fff;color:#1E2633}
-.cp-row .cp-btn:hover{border-color:#B38A3A;color:#7E5E1C}
-.cp-dlg :focus-visible{outline:2px solid #B38A3A;outline-offset:2px}
-@media (prefers-reduced-motion:no-preference){.cp-dlg[open] .cp-card{animation:cp-in .22s ease-out}@keyframes cp-in{from{opacity:0;transform:translateY(8px) scale(.98)}}}
-</style>
 <dialog class="cp-dlg" id="contact-pop" aria-labelledby="cp-title">
 <div class="cp-card">
 <div class="cp-head"><h2 id="cp-title">Get in touch</h2><p>I&rsquo;m open to product management and technical product management roles. Email is the fastest way to reach me.</p></div>
